@@ -23,6 +23,14 @@
   --ok:#8ff0c0; --warn:#ffd38a; --bad:#ff9db4;
   --r:18px; --r2:12px; --nav:64px;
   --font:ui-rounded,"SF Pro Rounded","Nunito","Varela Round",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  /* look plumbing: defaults reproduce the violet app exactly; html[data-look=mars] (bottom of file) overrides them */
+  --c1:185,168,255; --c2:138,116,255; --pn:10,7,32; --well:5,3,20; --scrim:3,1,12;
+  --bg-g1:rgba(138,116,255,.22); --bg-g2:rgba(127,227,224,.08); --star:225,215,255;
+  --b-top:#efe9ff; --b-mid:#b9a8ff; --b-bot:#8a74ff; --b-ink:#140a3a;
+  --cap-bg:radial-gradient(circle at 35% 30%,#d9ceff,#8a74ff 55%,#4a2fc0);
+  --stn-bg:radial-gradient(circle at 35% 30%,#fff,#b9a8ff 50%,#5a3fd8);
+  --modal-a:#171040; --modal-b:#0d0928; --toast:#221a5a; --lock-glow:rgba(138,116,255,.45);
+  --lock-g:linear-gradient(180deg,#f3efff 0%,#c3b4ff 38%,#8a74ff 70%,#5a3fd8 100%);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -32,8 +40,8 @@ body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-fon
 @media(min-width:900px){body{padding-bottom:0;padding-left:220px}}
 #stars{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
 body::before{content:"";position:fixed;inset:0;z-index:-2;background:
-  radial-gradient(1200px 700px at 80% -10%,rgba(138,116,255,.22),transparent 60%),
-  radial-gradient(900px 600px at -10% 110%,rgba(127,227,224,.08),transparent 60%),var(--bg)}
+  radial-gradient(1200px 700px at 80% -10%,var(--bg-g1),transparent 60%),
+  radial-gradient(900px 600px at -10% 110%,var(--bg-g2),transparent 60%),var(--bg)}
 a{color:var(--v1)} a:hover{color:#fff}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0 0 .4em;line-height:1.2;font-weight:800;letter-spacing:-.01em}
@@ -43,8 +51,8 @@ p{margin:.3em 0 .8em}
 .wrap{max-width:980px;margin:0 auto;padding:20px 16px 40px}
 /* lockup */
 .lockup{display:inline-flex;align-items:baseline;gap:.35em;text-decoration:none;white-space:nowrap}
-.lockup .word{position:relative;font-weight:900;font-size:26px;letter-spacing:-.02em;filter:drop-shadow(0 2px 6px rgba(138,116,255,.45))}
-.lockup .g{background:linear-gradient(180deg,#f3efff 0%,#c3b4ff 38%,#8a74ff 70%,#5a3fd8 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lockup .word{position:relative;font-weight:900;font-size:26px;letter-spacing:-.02em;filter:drop-shadow(0 2px 6px var(--lock-glow))}
+.lockup .g{background:var(--lock-g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lockup .by{font-size:12px;color:var(--dim);font-weight:600}
 .lockup .by b{color:var(--ink);font-weight:800}
 .lockup.img img{display:block;height:38px;width:auto}
@@ -52,16 +60,16 @@ p{margin:.3em 0 .8em}
 /* nav */
 #nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:space-around;align-items:stretch;
   height:calc(var(--nav) + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);
-  background:rgba(10,7,32,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
+  background:rgba(var(--pn),.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line)}
 #nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;color:var(--dim);text-decoration:none;position:relative}
 #nav a svg{width:22px;height:22px}
 #nav a.on{color:#fff} #nav a.on::before{content:"";position:absolute;top:0;width:28px;height:2px;border-radius:2px;background:var(--v1)}
 #nav .cap{color:#fff} #nav .cap span.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-top:-14px;
-  background:radial-gradient(circle at 35% 30%,#d9ceff,#8a74ff 55%,#4a2fc0);box-shadow:0 6px 18px rgba(138,116,255,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+  background:var(--cap-bg);box-shadow:0 6px 18px rgba(var(--c2),.5),inset 0 1px 0 rgba(255,255,255,.6)}
 #side{display:none}
 @media(min-width:900px){
   #nav{display:none}
-  #side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:220px;padding:22px 14px;gap:4px;border-right:1px solid var(--line);background:rgba(10,7,32,.6);backdrop-filter:blur(14px)}
+  #side{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:220px;padding:22px 14px;gap:4px;border-right:1px solid var(--line);background:rgba(var(--pn),.6);backdrop-filter:blur(14px)}
   #side .lockup{margin:0 8px 18px}
   #side a.item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;color:var(--dim);text-decoration:none}
   #side a.item svg{width:18px;height:18px}
@@ -75,7 +83,7 @@ p{margin:.3em 0 .8em}
 .top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 0;max-width:980px;margin:0 auto}
 @media(min-width:900px){.top{display:none}}
 /* cards */
-.card{background:linear-gradient(180deg,rgba(185,168,255,.10),rgba(185,168,255,.04));border:1px solid var(--line);border-radius:var(--r);padding:16px;
+.card{background:linear-gradient(180deg,rgba(var(--c1),.10),rgba(var(--c1),.04));border:1px solid var(--line);border-radius:var(--r);padding:16px;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 30px rgba(0,0,0,.25)}
 .card + .card{margin-top:12px}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
@@ -87,8 +95,8 @@ p{margin:.3em 0 .8em}
 .stack>*+*{margin-top:10px}
 /* buttons */
 .btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--glass2);border-radius:999px;padding:8px 14px;cursor:pointer;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;min-height:38px}
-.btn:hover{background:rgba(185,168,255,.24)}
-.btn.primary{border:0;color:#140a3a;background:linear-gradient(180deg,#efe9ff,#b9a8ff 55%,#8a74ff);box-shadow:0 6px 20px rgba(138,116,255,.35),inset 0 1px 0 #fff}
+.btn:hover{background:rgba(var(--c1),.24)}
+.btn.primary{border:0;color:var(--b-ink);background:linear-gradient(180deg,var(--b-top),var(--b-mid) 55%,var(--b-bot));box-shadow:0 6px 20px rgba(var(--c2),.35),inset 0 1px 0 #fff}
 .btn.ghost{background:transparent}
 .btn.danger{border-color:rgba(255,157,180,.4);color:var(--bad)}
 .btn.sm{padding:4px 10px;min-height:30px;font-size:13px}
@@ -97,8 +105,8 @@ p{margin:.3em 0 .8em}
 .icon-btn:hover{color:#fff;background:var(--glass2)}
 /* forms */
 label{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px;font-weight:600}
-input[type=text],input[type=url],input[type=password],input[type=date],select,textarea{width:100%;background:rgba(5,3,20,.55);border:1px solid var(--line2);border-radius:var(--r2);padding:10px 12px;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--v1);box-shadow:0 0 0 3px rgba(185,168,255,.18)}
+input[type=text],input[type=url],input[type=password],input[type=date],select,textarea{width:100%;background:rgba(var(--well),.55);border:1px solid var(--line2);border-radius:var(--r2);padding:10px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--v1);box-shadow:0 0 0 3px rgba(var(--c1),.18)}
 textarea{min-height:110px;resize:vertical}
 .check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;color:var(--ink);font-size:14px;margin:0;font-weight:500}
 .check input{margin-top:3px;width:18px;height:18px;accent-color:var(--v2)}
@@ -113,13 +121,13 @@ textarea{min-height:110px;resize:vertical}
 .tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--glass2);color:var(--v1);text-transform:uppercase;letter-spacing:.04em}
 .tag.ok{color:var(--ok)} .tag.warn{color:var(--warn)} .tag.bad{color:var(--bad)} .tag.lock{color:var(--bronze2)}
 .words{font-style:italic;color:var(--ink);border-left:2px solid var(--v2);padding-left:8px;margin:4px 0}
-.seg{display:inline-flex;background:rgba(5,3,20,.5);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg{display:inline-flex;background:rgba(var(--well),.5);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
 .seg button{border:0;background:transparent;padding:6px 12px;border-radius:999px;color:var(--dim);cursor:pointer;font-weight:700;font-size:13px}
 .seg button.on{background:var(--v3);color:#fff}
 .empty{text-align:center;padding:26px 10px;color:var(--dim)}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;border:2px solid var(--v1);flex:none;margin-top:6px}
 .dot.partly{background:linear-gradient(90deg,var(--v1) 50%,transparent 50%)} .dot.harvested{background:var(--v1)}
-pre.code{white-space:pre-wrap;background:rgba(5,3,20,.6);border:1px solid var(--line);border-radius:var(--r2);padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:340px;overflow:auto}
+pre.code{white-space:pre-wrap;background:rgba(var(--well),.6);border:1px solid var(--line);border-radius:var(--r2);padding:12px;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;max-height:340px;overflow:auto}
 /* hero */
 .intro{margin:6px 0 0;max-width:420px}
 .intro h1{font-size:26px}
@@ -135,19 +143,19 @@ pre.code{white-space:pre-wrap;background:rgba(5,3,20,.6);border:1px solid var(--
    radial-gradient(circle at 24% 64%,rgba(90,63,216,.55),transparent 30%),
    radial-gradient(circle at 70% 30%,rgba(205,192,255,.5),transparent 34%),
    radial-gradient(circle at 45% 45%,#b7a6ff 0,#7c62f0 45%,#3a2398 78%,#1a0e52 100%);
-  box-shadow:inset -22px -26px 60px rgba(10,4,40,.75),inset 10px 12px 30px rgba(255,255,255,.18),0 0 80px rgba(138,116,255,.45),0 0 180px rgba(138,116,255,.18)}
+  box-shadow:inset -22px -26px 60px rgba(10,4,40,.75),inset 10px 12px 30px rgba(255,255,255,.18),0 0 80px rgba(var(--c2),.45),0 0 180px rgba(var(--c2),.18)}
 .hero .planet::after{content:"";position:absolute;inset:0;border-radius:50%;background:
   radial-gradient(circle at 70% 58%,rgba(20,10,70,.35) 0 6%,transparent 7%),radial-gradient(circle at 38% 72%,rgba(20,10,70,.28) 0 4%,transparent 5%),
   radial-gradient(circle at 56% 34%,rgba(20,10,70,.22) 0 3%,transparent 4%);mix-blend-mode:multiply}
-.hero .planet.art{background:center/cover no-repeat var(--art);border-radius:50%;width:44%;aspect-ratio:1;box-shadow:0 0 60px rgba(138,116,255,.38),0 0 150px rgba(138,116,255,.14);animation:none!important}
+.hero .planet.art{background:center/cover no-repeat var(--art);border-radius:50%;width:44%;aspect-ratio:1;box-shadow:0 0 60px rgba(var(--c2),.38),0 0 150px rgba(var(--c2),.14);animation:none!important}
 .hero .planet.art::after{display:none}
 .hero .station{position:absolute;z-index:3;width:14px;height:14px;transform:translate(-50%,-50%);text-decoration:none;color:var(--ink)}
-.hero .station i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#b9a8ff 50%,#5a3fd8);box-shadow:0 0 12px rgba(185,168,255,.9);transition:transform .2s}
+.hero .station i{position:absolute;inset:0;border-radius:50%;background:var(--stn-bg);box-shadow:0 0 12px rgba(var(--c1),.9);transition:transform .2s}
 .hero .station .lbl{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
 .hero .station small{font-size:10px;color:var(--dim);letter-spacing:0;text-transform:none;font-weight:700}
 .hero .station:hover i,.hero .station:focus-visible i{transform:scale(1.35)}
 .hero .station::after{content:"";position:absolute;inset:-12px}
-.resident{position:relative;aspect-ratio:400/1276}
+.resident{position:relative;aspect-ratio:var(--rar,400/1276)}
 .resident i{position:absolute;inset:0;background:center bottom/contain no-repeat var(--res)}
 .resident i.h,.resident i.c{opacity:0}
 @media(prefers-reduced-motion:no-preference){
@@ -172,13 +180,13 @@ pre.code{white-space:pre-wrap;background:rgba(5,3,20,.6);border:1px solid var(--
 @media(prefers-reduced-motion:no-preference){.orb .dashes{animation:dashflow 6s linear infinite}}
 @keyframes breathe{50%{box-shadow:inset -22px -26px 60px rgba(10,4,40,.75),inset 10px 12px 30px rgba(255,255,255,.22),0 0 100px rgba(138,116,255,.55),0 0 200px rgba(138,116,255,.22)}}
 /* modal + toast */
-.scrim{position:fixed;inset:0;background:rgba(3,1,12,.65);backdrop-filter:blur(6px);z-index:40;display:flex;align-items:flex-end;justify-content:center}
+.scrim{position:fixed;inset:0;background:rgba(var(--scrim),.65);backdrop-filter:blur(6px);z-index:40;display:flex;align-items:flex-end;justify-content:center}
 @media(min-width:700px){.scrim{align-items:center}}
-.modal{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#171040,#0d0928);border:1px solid var(--line2);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
+.modal{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,var(--modal-a),var(--modal-b));border:1px solid var(--line2);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom))}
 @media(min-width:700px){.modal{border-radius:22px}}
 #toast{position:fixed;left:50%;bottom:calc(var(--nav) + 16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 @media(min-width:900px){#toast{bottom:24px;left:calc(50% + 110px)}}
-#toast div{background:#221a5a;border:1px solid var(--line2);padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:auto;font-weight:600;font-size:14px}
+#toast div{background:var(--toast);border:1px solid var(--line2);padding:10px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.4);pointer-events:auto;font-weight:600;font-size:14px}
 /* wizard */
 .steps{display:flex;gap:6px;margin:6px 0 16px}
 .steps i{height:4px;flex:1;border-radius:4px;background:var(--line)} .steps i.on{background:var(--v1)}
@@ -241,13 +249,13 @@ body.bare{padding:0!important} body.bare #nav,body.bare #side{display:none!impor
 .js h1{font-size:26px}
 .js-steps{list-style:none;counter-reset:js;padding:0;margin:14px 0 0;display:grid;gap:18px}
 .js-steps>li{counter-increment:js;position:relative;padding-left:40px;display:grid;gap:8px;justify-items:start}
-.js-steps>li::before{content:counter(js);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:#140a3a;background:linear-gradient(180deg,#efe9ff,#b9a8ff)}
+.js-steps>li::before{content:counter(js);position:absolute;left:0;top:-2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--b-ink);background:linear-gradient(180deg,var(--b-top),var(--b-mid))}
 .js-steps textarea{width:100%;min-height:120px}
 .js-steps .seg{margin:0}
 .steps-list{margin:8px 0 4px;padding-left:22px} .steps-list li{margin:4px 0}
 .nextup .bar{height:6px;border-radius:6px;background:var(--glass2);margin:10px 0 4px;overflow:hidden}
 .nextup .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--v2),var(--v1))}
-::selection{background:rgba(185,168,255,.35);color:#fff}
+::selection{background:rgba(var(--c1),.35);color:#fff}
 body.focus{padding-bottom:env(safe-area-inset-bottom)!important} body.focus #nav{display:none!important}
 @media(min-width:900px){body.focus{padding-left:0!important} body.focus #side{display:none!important} body.focus .top{display:flex}}
 .card.quick{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-color:var(--line2)}
@@ -263,17 +271,66 @@ body.focus{padding-bottom:env(safe-area-inset-bottom)!important} body.focus #nav
 .projects-chip{display:inline-flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:12px;background:#fafafa;color:#1f1f1f;font:500 16px/1.2 -apple-system,system-ui,sans-serif;box-shadow:0 1px 0 rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.35)}
 .projects-chip svg{width:22px;height:22px;fill:none;stroke:#1f1f1f;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .homeline{margin:14px 0 6px;padding:10px 12px;border-radius:12px;background:var(--glass2);border:1px solid var(--line2);font-size:14px;color:var(--ink)}
-.card.whatsnew{border-color:var(--line2);background:linear-gradient(180deg,rgba(185,168,255,.18),rgba(185,168,255,.06))}
+.card.whatsnew{border-color:var(--line2);background:linear-gradient(180deg,rgba(var(--c1),.18),rgba(var(--c1),.06))}
 .card.sync{border-color:var(--line2)}
 .codebox{margin-top:12px}
-.codebox textarea,#pair-in{width:100%;min-height:64px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
+.codebox textarea,#pair-in,#rec-in{width:100%;min-height:64px;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-all}
 
 /* iOS zooms into any field under 16px and stays zoomed; keep fields at 16px on touch screens */
-@media (pointer:coarse){input,select,textarea,.codebox textarea,#pair-in{font-size:16px!important}}
+@media (pointer:coarse){input,select,textarea,.codebox textarea,#pair-in,#rec-in{font-size:16px!important}}
 
 /* Jupiter edition: stations are Jupiter's real moons */
 .hero .station i.moon{background:var(--moon) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 0 4px rgba(255,222,180,.45))}
 .hero .station .moonname{font-style:normal;font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:none;color:#E8B57A;opacity:.9}
+
+@media(max-width:700px){.item .actions .btn.sm{min-height:44px;padding:8px 14px}}
+
+/* Looks (owner build): glow follows the look's accent; Settings picker */
+.hero.looked .planet.art{box-shadow:0 0 60px color-mix(in srgb,var(--pglow) 38%,transparent),0 0 150px color-mix(in srgb,var(--pglow) 14%,transparent)}
+.hero .hero-sign img{display:block;width:100%;height:auto}
+.w-sign img{display:block;width:100%;height:auto}
+.looks{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.look-opt{flex:1 1 200px;justify-content:flex-start;gap:12px;border-radius:var(--r2);padding:10px 12px;min-height:64px;text-align:left}
+.look-opt.on{border-color:var(--v1);box-shadow:0 0 0 2px var(--v2) inset}
+.look-thumb{display:flex;align-items:flex-end;gap:4px;flex:none;height:48px}
+.look-thumb .lt-p{width:40px;height:40px;border-radius:50%;background:center/cover no-repeat var(--art);align-self:center}
+.look-thumb .lt-r{width:22px;height:48px;background:center bottom/contain no-repeat var(--res)}
+
+/* ---------- Mars look: deep burgundy depth, rust energy, dusty-rose highlights (owner build, html[data-look=mars]) ---------- */
+html[data-look="mars"]{
+  --bg:#0b0306; --bg2:#14070b; --ink:#f8eee8; --dim:#d9b8af; --faint:#b0897f;
+  --v1:#D9908C; --v2:#d9773f; --v3:#8a2b33; --v4:#3a0f17; --teal:#e8a06a;
+  --glass:rgba(217,144,140,.08); --glass2:rgba(217,144,140,.14); --line:rgba(217,144,140,.20); --line2:rgba(217,144,140,.34);
+  --c1:217,144,140; --c2:217,119,63; --pn:22,6,10; --well:14,3,6; --scrim:14,2,4;
+  --bg-g1:rgba(92,26,36,.55); --bg-g2:rgba(181,80,46,.14); --star:255,226,214;
+  --b-top:#f7c9a6; --b-mid:#d9773f; --b-bot:#b5502e; --b-ink:#1c0508;
+  --cap-bg:radial-gradient(circle at 35% 30%,#f6bd96,#d9773f 55%,#7c2a1d);
+  --stn-bg:radial-gradient(circle at 35% 30%,#fff,#e8a98f 50%,#9a3f2a);
+  --modal-a:#2b0c13; --modal-b:#160509; --toast:#3a1219; --lock-glow:rgba(217,119,63,.4);
+  --lock-g:linear-gradient(180deg,#fff3ec 0%,#f0b79a 38%,#d9773f 70%,#8f3220 100%);
+}
+html[data-look="mars"] a:hover{color:#fff}
+html[data-look="mars"] .lockup.img img{filter:drop-shadow(0 2px 8px rgba(217,119,63,.35))}
+html[data-look="mars"] .card{box-shadow:inset 0 1px 0 rgba(255,214,196,.08),0 10px 30px rgba(20,2,6,.45)}
+html[data-look="mars"] .btn.primary{box-shadow:0 6px 20px rgba(217,119,63,.35),inset 0 1px 0 rgba(255,235,220,.9)}
+html[data-look="mars"] #nav .cap span.ic{box-shadow:0 6px 18px rgba(217,119,63,.5),inset 0 1px 0 rgba(255,235,220,.6)}
+/* owner looks: the symbol over the planet reads clearly (bigger, brighter); friend editions unchanged */
+.hero.looked .hero-sign{width:8.5%;min-width:28px;max-width:48px;top:17%;filter:drop-shadow(0 2px 4px rgba(0,0,0,.7)) drop-shadow(0 0 8px var(--pglow)) drop-shadow(0 0 18px color-mix(in srgb,var(--pglow) 70%,transparent))}
+.hero.looked .hero-sign img{filter:brightness(1.35) contrast(1.15) saturate(1.2)}
+.hero.looked .hero-sign svg{stroke-width:2.4}
+html[data-look="givre"] .hero.looked .hero-sign img{filter:brightness(2) contrast(1.2) saturate(1.1)}
+
+/* ---------- feed chips, edited-here lines, storage notes ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+.chips:empty{display:none}
+.chip{display:inline-block;font-size:12px;font-weight:800;padding:4px 11px;border-radius:999px;background:var(--glass2);border:1px solid var(--line2);color:var(--v1);text-decoration:none;letter-spacing:.02em}
+.chip.stale{color:var(--bad);background:rgba(255,157,180,.12);border-color:rgba(255,157,180,.45)}
+html[data-look="mars"] .chip.stale{color:#ffc2b4;background:rgba(214,58,44,.24);border-color:rgba(240,110,85,.7);box-shadow:0 0 14px rgba(217,119,63,.28)}
+.tag.edited{color:var(--teal)}
+.feedboth{margin-top:6px;padding:6px 10px;border-left:2px solid var(--line2);color:var(--dim)}
+.feedboth .theirs{margin:4px 0;color:var(--ink)}
+.feedboth .btn{margin-top:4px}
+.warnbox{border-color:var(--warn)}
 </style>
 </head>
 <body>
@@ -506,6 +563,29 @@ var PolarisCore = (function () {
   }
   function summarize(o) { return (o.text || o.proposal || o.title || o.name || JSON.stringify(o)).slice(0, 300); }
 
+  // ---------- recap: what changed since a point in time (local, read-only) ----------
+  // since: ISO time. dev: this device's id. Items made on another device carry a `dev` marker; items without one are never called "other".
+  function recap(s, since, dev) {
+    since = since || '';
+    var out = { since: since, topics: [], lines: 0, inbox: { n: 0, items: [] }, waitAdded: 0, waitCleared: 0, log: 0, other: 0 };
+    function fresh(x) { return !x.archived && (x.created || '') > since; }
+    function other(x) { if (x.dev && dev && x.dev !== dev) out.other++; }
+    (s.topics || []).forEach(function (t) {
+      if (t.archived) return;
+      var items = [];
+      SUB.forEach(function (c) { (t[c] || []).forEach(function (x) { if (fresh(x)) { items.push(x.text || x.title || ''); other(x); } }); });
+      if (items.length) { out.topics.push({ id: t.id, name: t.name, n: items.length, items: items.slice(0, 3) }); out.lines += items.length; }
+    });
+    (s.inbox || []).forEach(function (i) { if (i.status === 'proposed' && (i.created || '') > since) { out.inbox.n++; if (out.inbox.items.length < 3) out.inbox.items.push(i.proposal || ''); other(i); } });
+    (s.waiting || []).forEach(function (w) {
+      if (fresh(w)) { out.waitAdded++; other(w); }
+      if (w.done && !w.archived && (w.updated || '') > since) out.waitCleared++;
+    });
+    (s.log || []).forEach(function (l) { if (fresh(l)) { out.log++; other(l); } });
+    out.total = out.lines + out.inbox.n + out.waitAdded + out.waitCleared + out.log;
+    return out;
+  }
+
   // ---------- markdown ----------
   function md(s) { return String(s || '').replace(/\|/g, '\\|').replace(/\n/g, ' '); }
   function link(base) { return /^https?:\/\//.test(base || '') ? '[' + base.replace(/^https?:\/\//, '').slice(0, 60) + '](' + base + ')' : md(base); }
@@ -564,7 +644,7 @@ var PolarisCore = (function () {
 
   return { SCHEMA: SCHEMA, KINDS: KINDS, uid: uid, now: now, today: today, slug: slug, normDate: normDate, dateKey: dateKey,
     parseHandoff: parseHandoff, emptyState: emptyState, emptyTopic: emptyTopic, defaultRules: defaultRules, migrate: migrate, validate: validate,
-    merge: merge, fingerprint: fingerprint, topicMarkdown: topicMarkdown, bundle: bundle, zip: zip, crc32: crc32, b64: b64, unb64: unb64 };
+    merge: merge, recap: recap, fingerprint: fingerprint, topicMarkdown: topicMarkdown, bundle: bundle, zip: zip, crc32: crc32, b64: b64, unb64: unb64 };
 })();
 if (typeof module !== 'undefined') module.exports = PolarisCore;
 </script>
@@ -576,25 +656,184 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   var S, $app, route = { name: 'home', arg: '' }, ui = { topicTab: 'start', inboxFilter: 'proposed', vaultFilter: 'all', logFilter: 'all', capture: null };
 
   // ---------- storage adapter ----------
+  // The record lives in IndexedDB (room for a big import). Reads are served from memory so the rest of the app stays
+  // synchronous; writes are queued and always carry the newest copy. Older devices keep their data: on first launch the
+  // old localStorage copy is moved into IndexedDB, checked, and only then removed. If IndexedDB is not available the
+  // adapter falls back to localStorage exactly as before.
+  var IDB_NAME = 'polaris-open', IDB_STORE = 'kv', SNAP_KEY = 'polaris.snapshot';
+  var idbP = null;
+  function idb() {
+    if (idbP) return idbP;
+    idbP = new Promise(function (res, rej) {
+      var done = false, to = setTimeout(function () { if (!done) { done = true; rej(new Error('IndexedDB timed out')); } }, 5000);
+      function ok(v) { if (!done) { done = true; clearTimeout(to); res(v); } }
+      function no(e) { if (!done) { done = true; clearTimeout(to); rej(e || new Error('IndexedDB blocked')); } }
+      try {
+        if (!window.indexedDB) return no(new Error('no IndexedDB'));
+        var r = indexedDB.open(IDB_NAME, 1);
+        r.onupgradeneeded = function () { if (!r.result.objectStoreNames.contains(IDB_STORE)) r.result.createObjectStore(IDB_STORE); };
+        r.onsuccess = function () { r.result.onversionchange = function () { try { r.result.close(); } catch (e) {} idbP = null; }; ok(r.result); };
+        r.onerror = function () { no(r.error); };
+        r.onblocked = function () { no(new Error('IndexedDB blocked')); };
+      } catch (e) { no(e); }
+    });
+    idbP.catch(function () { idbP = null; });
+    return idbP;
+  }
+  function idbOp(mode, fn) {
+    return idb().then(function (db) {
+      return new Promise(function (res, rej) {
+        var tx = db.transaction(IDB_STORE, mode), st = tx.objectStore(IDB_STORE), out = fn(st);
+        tx.oncomplete = function () { res(out && out.result); };
+        tx.onerror = function () { rej(tx.error || (out && out.error)); };
+        tx.onabort = function () { rej(tx.error || new Error('IndexedDB write aborted')); };
+      });
+    });
+  }
+  function idbGet(k) { return idbOp('readonly', function (st) { return st.get(k); }); }
+  function idbSet(k, v) { return idbOp('readwrite', function (st) { return st.put(v, k); }); }
+  function idbDel(k) { return idbOp('readwrite', function (st) { return st['delete'](k); }); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
   var Store = {
     ok: true,
+    unreadable: false,  // saved data exists but could not be read: never write over it
+    backend: 'idb',     // 'idb', or 'ls' when IndexedDB is not usable
+    noIdb: false,       // true when we fell back to localStorage because IndexedDB would not open
+    mem: null,          // the saved record as text, as last read or written
+    q: Promise.resolve(), pend: false,
+    quota: 0, usage: 0,
+    // Reads the record into memory (and moves an old localStorage copy over). Always resolves.
+    init: function () {
+      var self = this;
+      self.unreadable = false;
+      function fallback() {
+        self.backend = 'ls'; self.noIdb = true;  // the app warns plainly: this is a small 5 MB space, not the usual storage
+        try { self.mem = localStorage.getItem(KEY); } catch (e) { self.unreadable = true; self.mem = null; }
+      }
+      return idb().then(function () { return Promise.all([idbGet(KEY), idbGet(SNAP_KEY)]); }).then(function (r) {
+        var cur = r[0], lsRaw = lsGet(KEY), lsSnap = lsGet(SNAP_KEY);
+        self.backend = 'idb';
+        if (typeof cur !== 'string' || cur === '') cur = null;
+        var next = cur, steps = [];
+        if (lsRaw != null && lsRaw !== '') {
+          if (cur == null) next = lsRaw;
+          else if (lsRaw !== cur) {  // a stray old copy next to the new one (an old tab kept writing): keep both
+            try { var a = JSON.parse(cur), b = JSON.parse(lsRaw); if (C.validate(b).length === 0 && C.validate(a).length === 0) next = JSON.stringify(C.merge(a, b, '').state); } catch (e) { next = cur; }
+          }
+          if (next !== cur) steps.push(idbSet(KEY, next).then(function () { return idbGet(KEY); }).then(function (back) { if (back !== next) throw new Error('copy did not match'); }));
+        }
+        if (lsSnap) steps.push(idbGet(SNAP_KEY).then(function (have) { return have ? null : idbSet(SNAP_KEY, lsSnap); }));
+        return Promise.all(steps).then(function () {
+          // everything is safely in IndexedDB: only now let go of the old copies
+          if (lsRaw != null && lsRaw !== '') lsDel(KEY);
+          if (lsSnap) lsDel(SNAP_KEY);
+          self.mem = next;
+        });
+      }).catch(function (e) {
+        // Could not use IndexedDB, or the move failed: keep working from localStorage, which still holds the data
+        fallback();
+      }).then(function () { return self.estimate(); });
+    },
     load: function () {
-      try { var raw = localStorage.getItem(KEY); return raw ? C.migrate(JSON.parse(raw)) : null; }
-      catch (e) { this.ok = false; return null; }
+      this.unreadable = false;
+      var raw = this.mem;
+      if (this.backend === 'ls') { try { raw = localStorage.getItem(KEY); this.mem = raw; } catch (e) { this.unreadable = true; return null; } }
+      if (raw == null || raw === '') return null;  // a real first launch
+      try {
+        var j = JSON.parse(raw);
+        if (!j || typeof j !== 'object' || Array.isArray(j)) throw new Error('not a polaris record');
+        return C.migrate(j);
+      } catch (e) { this.unreadable = true; return null; }
+    },
+    raw: function () { return this.mem; },
+    fail: function (e) {
+      this.ok = false;
+      toast('Could not save on this device. Export a backup now.');
+      if (syncing) syncFail('This device is out of room');
+      try { render(); } catch (x) {}
     },
     save: function (s) {
+      if (this.unreadable) { this.ok = false; return false; }
       s.meta.updated = C.now();
-      try { localStorage.setItem(KEY, JSON.stringify(s)); this.ok = true; }
-      catch (e) { this.ok = false; toast('Could not save on this device. Export a backup now.'); }
+      var self = this, str = JSON.stringify(s);
+      if (this.backend === 'ls') {
+        try { localStorage.setItem(KEY, str); this.mem = str; this.ok = true; } catch (e) { this.fail(e); }
+        return this.ok;
+      }
+      this.mem = str; this.ok = true;
+      if (!this.pend) {
+        this.pend = true;
+        this.q = this.q.then(function () { self.pend = false; return idbSet(KEY, self.mem); }).then(function () { self.ok = true; self.usage = 0; }, function (e) { self.fail(e); });
+      }
+      return true;
     },
-    size: function () { try { return (localStorage.getItem(KEY) || '').length * 2; } catch (e) { return 0; } },
+    // resolves when every queued write has landed
+    flush: function () { return this.q; },
+    // erase the record and the safety copy (queued behind any write in flight)
+    wipe: function () {
+      var self = this; this.mem = null; this.pend = false;
+      lsDel(KEY); lsDel(SNAP_KEY);
+      if (this.backend === 'idb') this.q = this.q.then(function () { return idbDel(KEY); }).then(function () { return idbDel(SNAP_KEY); }).catch(function () {});
+      return this.q;
+    },
+    // a safety copy of what was here before joining another device (best effort)
+    snap: function (obj) {
+      var str = JSON.stringify(obj);
+      if (this.backend === 'ls') { try { localStorage.setItem(SNAP_KEY, str); } catch (e) {} return; }
+      this.q = this.q.then(function () { return idbSet(SNAP_KEY, str); }).catch(function () {});
+    },
+    size: function () { return (this.mem || '').length * 2; },
+    // how much room this browser gives polaris (not a fixed 5 MB any more)
+    estimate: function () {
+      var self = this;
+      if (this.backend === 'ls') { this.quota = 5 * 1024 * 1024; return Promise.resolve(); }
+      try {
+        if (navigator.storage && navigator.storage.estimate) return navigator.storage.estimate().then(function (e) { self.quota = (e && e.quota) || 0; self.usage = (e && e.usage) || 0; }, function () {});
+      } catch (e) {}
+      return Promise.resolve();
+    },
     token: function (v) {
       try { if (v === undefined) return localStorage.getItem(TOKEN_KEY) || ''; if (v) localStorage.setItem(TOKEN_KEY, v); else localStorage.removeItem(TOKEN_KEY); } catch (e) { return ''; }
     },
     persist: function () { try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {} }
   };
+  // device-local, never part of the synced record
+  var DEV_KEY = 'polaris.device', SYNC_KEY = 'polaris.syncstate', devMemo = '';
+  function deviceId() {
+    if (devMemo) return devMemo;
+    try { devMemo = localStorage.getItem(DEV_KEY) || ''; if (!devMemo) { devMemo = Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4); localStorage.setItem(DEV_KEY, devMemo); } } catch (e) { devMemo = devMemo || 'tmp'; }
+    return devMemo;
+  }
+  function syncState() { try { return JSON.parse(localStorage.getItem(SYNC_KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function putSyncState(o) { try { localStorage.setItem(SYNC_KEY, JSON.stringify(o)); } catch (e) {} }
+  function syncOk() { putSyncState({ okAt: C.now() }); }
+  function syncUpdate() { var o = syncState(); o.upd = C.now(); putSyncState(o); }
+  function needsUpdate() { var st = syncState(); return !!(st.upd && (!st.okAt || st.upd > st.okAt)); }
+  var UPD_TEXT = 'This device is too old to open the synced copy yet. Update iOS (Settings, General, Software Update), or your browser, then open polaris again. Nothing is lost, and nothing here was changed.';
+  function syncFail(msg) { var o = syncState(); o.errAt = C.now(); o.errMsg = msg; putSyncState(o); }
+  // short plain message for any sync error
+  function plainErr(e, who) {
+    var m = String((e && e.message) || ''), st = e && e.status;
+    if (!st && (e instanceof TypeError || /failed to fetch|networkerror|load failed|network request/i.test(m))) return 'Could not reach ' + (who || 'the sync server');
+    if (/quota|out of room/i.test(m) || (e && e.name === 'QuotaExceededError')) return 'This device is out of room';
+    if (who === 'GitHub') { if (st === 401) return 'GitHub did not accept the token'; if (st === 403) return 'The token cannot write to this repo'; if (st === 409) return 'Changed on another device mid-sync'; }
+    m = m.split(/(?<=[.!?])\s/)[0].replace(/[.!?]+$/, '');
+    return (m || 'Something went wrong').slice(0, 90);
+  }
+  function fmtAt(iso) {
+    var d = new Date(iso), t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return d.toDateString() === new Date().toDateString() ? t : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ' ' + t;
+  }
+  function syncStatus() {
+    var st = syncState(), failed = st.errAt && (!st.okAt || st.errAt > st.okAt);
+    if (needsUpdate() && (!failed || st.upd >= st.errAt)) return '<p class="small" id="sync-status"><span class="tag">Update needed</span> ' + esc(UPD_TEXT) + '</p>';
+    if (failed) return '<p class="small" id="sync-status"><span class="tag warn">Not synced</span> Last try failed at ' + esc(fmtAt(st.errAt)) + ': ' + esc(st.errMsg || 'something went wrong') + '. It will try again on its own.</p>';
+    if (st.okAt) return '<p class="small dim" id="sync-status">Last synced ' + esc(fmtAt(st.okAt)) + '</p>';
+    return '';
+  }
   var autoT = 0;
-  function canAuto() { return S && ((S.settings.dataMode === 'github' && S.settings.gh && S.settings.gh.owner && S.settings.gh.repo && Store.token && Store.token()) || (S.settings.dataMode === 'pair' && pairStore())); }
+  function canAuto() { return S && !Store.unreadable && ((S.settings.dataMode === 'github' && S.settings.gh && S.settings.gh.owner && S.settings.gh.repo && Store.token && Store.token()) || (S.settings.dataMode === 'pair' && pairStore())); }
   function save() { S.meta.dirty = true; Store.save(S); if (canAuto() && !syncing) { clearTimeout(autoT); autoT = setTimeout(function () { sync(true); }, 2500); } }
 
   // ---------- helpers ----------
@@ -621,6 +860,8 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
   }
+  // a success receipt after a save: only when the save really landed (Store.save already said if it did not)
+  function saved(msg, ms) { if (Store.ok) toast(msg, ms); }
   function toast(msg, ms) {
     var box = document.getElementById('toast'), d = document.createElement('div'); d.textContent = msg; box.appendChild(d);
     setTimeout(function () { d.remove(); }, ms || 2600);
@@ -664,7 +905,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     document.getElementById('side').innerHTML = lockup() + SIDE.map(function (n) {
       var b = badge[n[0]];
       return '<a class="item ' + (on(n[0]) && n[0] !== 'more' ? 'on' : '') + '" href="#' + n[0] + '">' + ic(n[2] || n[0]) + n[1] + (b ? '<span class="badge">' + b + '</span>' : '') + '</a>';
-    }).join('') + '<div class="foot">' + (S.settings.dataMode === 'github' ? 'Syncs to GitHub' : 'Saved on this device') + '<br>v' + VERSION + '</div>';
+    }).join('') + '<div class="foot">' + (!Store.ok ? 'Not saving on this device' : S.settings.dataMode === 'github' ? 'Syncs to GitHub' : (S.settings.dataMode === 'pair' && pairStore()) ? 'Syncs with your devices' : 'Saved on this device') + '<br>v' + VERSION + '</div>';
   }
   function top(title) { return '<div class="top">' + lockup() + (title ? '' : '') + '<a class="icon-btn" href="#settings" aria-label="Settings">' + ic('settings').replace('<svg', '<svg width="22" height="22"') + '</a></div>'; }
 
@@ -687,10 +928,10 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       '<path class="dashes' + (front ? ' f' : '') + '" d="' + ringPath(RX, RY, front) + '" fill="none" stroke="' + ((window.POLARIS_ART || {}).ring ? (front ? window.POLARIS_ART.ring[0] : window.POLARIS_ART.ring[1]) : 'rgba(185,168,255,' + (front ? '.75' : '.45') + ')') + '" stroke-width="' + (front ? '.42' : '.32') + '" stroke-linecap="round" stroke-dasharray="1.1 1.3"/>' +
       (pArt ? '' : '<path d="' + ringPath(35, 11.5, front) + '" fill="none" stroke="url(#bzr' + (front ? 'f' : 'b') + ')" stroke-width=".9" stroke-linecap="round" opacity="' + (front ? '.95' : '.55') + '"/>') + '</svg>'; };
     var A = window.POLARIS_ART, blink = !S.settings.residentArt && A.residentHalf && A.residentClosed;
-    function resEl(cls) { if (!rArt) return ''; return '<div class="resident ' + cls + (blink ? ' blinks' : '') + '" role="img" aria-label="polaris resident"><i style="--res:url(' + esc(rArt) + ')"></i>' + (blink ? '<i class="h" style="--res:url(' + esc(A.residentHalf) + ')"></i><i class="c" style="--res:url(' + esc(A.residentClosed) + ')"></i>' : '') + '</div>'; }
+    function resEl(cls) { if (!rArt) return ''; return '<div class="resident ' + cls + (blink ? ' blinks' : '') + '"' + (A.rar ? ' style="--rar:' + esc(A.rar) + '"' : '') + ' role="img" aria-label="polaris resident"><i style="--res:url(' + esc(rArt) + ')"></i>' + (blink ? '<i class="h" style="--res:url(' + esc(A.residentHalf) + ')"></i><i class="c" style="--res:url(' + esc(A.residentClosed) + ')"></i>' : '') + '</div>'; }
     var res = resEl('mob');
-    var h = top() + '<div class="wrap"><div class="intro">' + res + '<h1>' + (S.profile.name ? 'Hi ' + esc(S.profile.name) + '.' : 'Your polaris') + '</h1><p class="dim small">One record per topic. Newest dated statement wins. Nothing gets lost between chats.</p></div>' +
-      '<section class="hero" aria-label="Your polaris"><div class="orb"><div class="back">' + ring(false) + '</div><div class="planet' + art + '"></div>' + (window.POLARIS_ART.heroSign && SIGNS[window.POLARIS_ART.sign] ? '<span class="hero-sign" aria-hidden="true" style="--pglow:' + esc(window.POLARIS_ART.accent || '#8a74ff') + '">' + SIGNS[window.POLARIS_ART.sign] + '</span>' : '') + '<div class="front">' + ring(true) + '</div>' +
+    var h = top() + '<div class="wrap"><div class="intro">' + res + '<h1>' + (S.profile.name ? 'Hi ' + esc(S.profile.name) + '.' : 'Your polaris') + '</h1><p class="dim small">One record per topic. Newest dated statement wins. Nothing gets lost between chats.</p></div><div id="home-alerts">' + alertsHtml() + '</div>' +
+      '<section class="hero' + (A.looks ? ' looked' : '') + '" aria-label="Your polaris"' + (A.looks ? ' style="--pglow:' + esc(A.accent || '#8a74ff') + '"' : '') + '><div class="orb"><div class="back">' + ring(false) + '</div><div class="planet' + art + '"></div>' + (window.POLARIS_ART.heroSign && signHtml(window.POLARIS_ART) ? '<span class="hero-sign" aria-hidden="true" style="--pglow:' + esc(window.POLARIS_ART.accent || '#8a74ff') + '">' + signHtml(window.POLARIS_ART) + '</span>' : '') + '<div class="front">' + ring(true) + '</div>' +
       st.map(function (s) { var p = onRing(s[3]); return '<a class="station" href="#' + s[0] + '" style="left:' + p[0].toFixed(3) + '%;top:' + p[1].toFixed(3) + '%" aria-label="' + s[1] + (moonOf(s[0]) ? ', ' + moonOf(s[0]).name : '') + '">' + (moonOf(s[0]) ? '<i class="moon" style="--moon:url(' + moonOf(s[0]).img + ')"></i>' : ((window.POLARIS_ART || {}).dot ? '<i style="background:' + window.POLARIS_ART.dot[0] + ';box-shadow:' + window.POLARIS_ART.dot[1] + '"></i>' : '<i></i>')) + '<span class="lbl">' + s[1] + (moonOf(s[0]) ? '<em class="moonname">' + esc(moonOf(s[0]).name) + '</em>' : '') + (s[2] !== '' ? '<small>' + s[2] + '</small>' : '') + '</span></a>'; }).join('') +
       '</div>' + resEl('desk') + '</section>';
     if (!S.topics.length) h += '<div class="card"><h2>Start here</h2><p class="dim">Set up your homes and get the text that teaches your AI chats how to hand things back.</p><a class="btn primary" href="#setup">Set up polaris</a> <button class="btn" data-act="load-example">Load an example</button></div>';
@@ -702,6 +943,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       h += '<div class="card nextup"><div class="row between"><h3 style="margin:0">Next up</h3><a class="small" href="#topic/' + esc(tp.id) + '">' + esc(tp.name) + ' · ' + dn + ' of ' + all.length + ' done</a></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + all.length + '" aria-valuenow="' + dn + '"><i style="width:' + Math.round(100 * dn / Math.max(1, all.length)) + '%"></i></div><ol class="steps-list">' +
         steps.filter(function (s) { return s[0] === tp; }).slice(0, 3).map(function (s) { return '<li>' + esc(s[1].text) + '</li>'; }).join('') + '</ol></div>';
     }
+    if (S.settings.setupDone || S.topics.length) h += recapCard();
     if (S.settings.setupDone && !S.settings.harvestHidden) h += harvestCard(true);
     var nudges = [];
     if (c.inbox) nudges.push('<a href="#inbox">' + c.inbox + ' item' + (c.inbox > 1 ? 's' : '') + ' in your inbox</a> to sort');
@@ -755,10 +997,12 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     if (tab === 'progress') tags += '<span class="tag ' + (x.status === 'done' ? 'ok' : 'warn') + '">' + (x.status === 'done' ? 'done' : 'next') + '</span> ';
     if (tab === 'questions') tags += '<span class="tag ' + (x.status === 'answered' ? 'ok' : '') + '">' + esc(x.status || 'open') + '</span> ';
     if (tab === 'conflicts') tags += '<span class="tag ' + ((x.status || 'open') === 'open' ? 'bad' : 'ok') + '">' + esc(x.status || 'open') + '</span> ';
+    tags += editTag(x);
     var body = '<div class="' + (x.superseded ? 'sup' : '') + '">' + esc(x.text || x.title) + '</div>';
     if (x.words) body += '<div class="words">“' + esc(x.words) + '”</div>';
     if (tab === 'conflicts' && x.other) body += '<div class="small dim">vs. ' + esc(x.other) + '</div>';
     if (x.answer) body += '<div class="small">Answer: ' + esc(x.answer) + '</div>';
+    body += editBlock(x);
     var meta = (tab === 'progress' && x.status === 'done' ? 'done ' + esc(x.doneOn || x.said || '?') : 'said ' + esc(x.said || '?')) + (x.chat ? ' · ' + esc(x.chat) : '') + (x.base || x.url ? ' · ' + linkOrText(x.base || x.url) : '');
     var acts = '';
     if (!x.locked) {
@@ -785,7 +1029,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       if (r.errors.length) h += '<ul class="small" style="color:var(--warn)">' + r.errors.map(function (e) { return '<li>' + esc(e) + '</li>'; }).join('') + '</ul>';
       var unknown = {};
       r.items.forEach(function (i) { if (i.topic && !topicByName(i.topic)) unknown[i.topic] = 1; });
-      if (Object.keys(unknown).length) h += '<p class="small dim">New topic names: ' + Object.keys(unknown).map(esc).join(', ') + '. They are created when you apply an item, or you can pick another topic in the Inbox.</p>';
+      if (Object.keys(unknown).length) h += '<p class="small dim">New topic names: ' + Object.keys(unknown).map(esc).join(', ') + '. They are not created for you. Each item waits in your Inbox with a Make this topic button, or you can pick another topic there.</p>';
       h += '<ul class="list">' + r.items.map(function (i) { return '<li class="item"><div class="body"><span class="tag">' + esc(i.kind) + '</span> <b>' + esc(i.topic || 'no topic') + '</b><div>' + esc(i.proposal) + '</div>' + (i.words ? '<div class="words">“' + esc(i.words) + '”</div>' : '') + '<div class="meta">said ' + esc(i.said) + (i.base ? ' · ' + linkOrText(i.base) : '') + '</div></div></li>'; }).join('') + '</ul></div>';
     }
     h += '<div class="card"><b>Or add one item by hand</b> <button class="btn sm" data-act="inbox-manual" style="margin-left:8px">New item</button></div>';
@@ -806,14 +1050,14 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       var sel = '<select data-act="inbox-topic" data-v="' + esc(i.id) + '" aria-label="Topic" style="width:auto;padding:4px 8px"><option value="">' + (i.topic && !t ? 'New: ' + esc(i.topic) : 'Pick a topic') + '</option>' + opts.replace('value="' + (t ? esc(t.id) : '#') + '"', 'value="' + (t ? esc(t.id) : '#') + '" selected') + '</select>';
       return '<li class="item"><div class="body"><div class="row"><span class="tag">' + esc(i.kind) + '</span>' + (f === 'proposed' || f === 'held' ? sel : '<b>' + esc(i.topic) + '</b>') + '</div><div style="margin-top:6px">' + esc(i.proposal) + '</div>' +
         (i.words ? '<div class="words">“' + esc(i.words) + '”</div>' : '') + '<div class="meta">said ' + esc(i.said) + (i.chat ? ' · ' + linkOrText(i.chat) : '') + (i.base ? ' · ' + linkOrText(i.base) : '') + '</div>' +
-        (f === 'proposed' || f === 'held' ? '<div class="actions" style="margin-top:6px"><button class="btn sm primary" data-act="apply" data-v="' + esc(i.id) + '">Apply</button>' + (f === 'proposed' ? '<button class="btn sm ghost" data-act="hold" data-v="' + esc(i.id) + '">Hold</button>' : '') + '<button class="btn sm ghost" data-act="reject" data-v="' + esc(i.id) + '">Reject</button></div>' : '') + '</div></li>';
+        (f === 'proposed' || f === 'held' ? '<div class="actions" style="margin-top:6px">' + (i.topic && !t ? '<button class="btn sm primary" data-act="make-topic" data-v="' + esc(i.id) + '">Make this topic</button>' : '') + '<button class="btn sm' + (i.topic && !t ? '' : ' primary') + '" data-act="apply" data-v="' + esc(i.id) + '">Apply</button>' + (f === 'proposed' ? '<button class="btn sm ghost" data-act="hold" data-v="' + esc(i.id) + '">Hold</button>' : '') + '<button class="btn sm ghost" data-act="reject" data-v="' + esc(i.id) + '">Reject</button></div>' : '') + '</div></li>';
     }).join('') + '</ul></div>';
     return h + '</div>';
   };
 
   V.waiting = function () {
     var open = S.waiting.filter(function (w) { return !w.done && !w.archived; }), done = S.waiting.filter(function (w) { return w.done && !w.archived; });
-    var row = function (w) { var t = topicById(w.topic); return '<li class="item"><input type="checkbox" class="check" data-act="toggle-wait" data-v="' + esc(w.id) + '"' + (w.done ? ' checked' : '') + ' aria-label="Done" style="width:20px;height:20px;accent-color:var(--v2);margin-top:2px"><div class="body"><div class="' + (w.done ? 'sup' : '') + '">' + esc(w.text) + '</div><div class="meta">' + (t ? '<a href="#topic/' + esc(t.id) + '">' + esc(t.name) + '</a> · ' : '') + 'said ' + esc(w.said || '') + (w.base ? ' · ' + linkOrText(w.base) : '') + '</div></div><button class="icon-btn" data-act="archive-wait" data-v="' + esc(w.id) + '" aria-label="Archive">×</button></li>'; };
+    var row = function (w) { var t = topicById(w.topic); return '<li class="item"><input type="checkbox" class="check" data-act="toggle-wait" data-v="' + esc(w.id) + '"' + (w.done ? ' checked' : '') + ' aria-label="Done" style="width:20px;height:20px;accent-color:var(--v2);margin-top:2px"><div class="body">' + editTag(w) + '<div class="' + (w.done ? 'sup' : '') + '">' + esc(w.text) + '</div>' + editBlock(w) + '<div class="meta">' + (t ? '<a href="#topic/' + esc(t.id) + '">' + esc(t.name) + '</a> · ' : '') + 'said ' + esc(w.said || '') + (w.base ? ' · ' + linkOrText(w.base) : '') + '</div></div><button class="icon-btn" data-act="archive-wait" data-v="' + esc(w.id) + '" aria-label="Archive">×</button></li>'; };
     var h = top() + '<div class="wrap"><div class="row between"><h1>Waiting on you</h1><button class="btn primary" data-act="add-wait">Add</button></div><p class="dim">Calls and tasks only you can do. Every card should point somewhere.</p>';
     h += '<div class="card">' + (open.length ? '<ul class="list">' + open.map(row).join('') + '</ul>' : '<div class="empty">All clear.</div>') + '</div>';
     if (done.length) h += '<details class="ch" style="margin-top:12px"><summary>Done (' + done.length + ')</summary><ul class="list">' + done.map(row).join('') + '</ul></details>';
@@ -825,7 +1069,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     var h = top() + '<div class="wrap"><div class="row between"><h1>Vault</h1><button class="btn primary" data-act="add-asset">Add</button></div><p class="dim">Your files, renders and docs: what they are, where they live, when they came up. polaris keeps the pointer, not the file.</p>' +
       '<div class="seg" style="margin-bottom:12px">' + ['all', 'unreviewed', 'approved'].map(function (s) { return '<button data-act="vault-filter" data-v="' + s + '" class="' + (f === s ? 'on' : '') + '">' + s + '</button>'; }).join('') + '</div>';
     if (!items.length) return h + '<div class="card empty">Nothing here yet.</div></div>';
-    h += '<div class="card"><ul class="list">' + items.map(function (v) { var t = topicById(v.topic); return '<li class="item"><div class="body"><b>' + linkOrText(v.base, v.title) + '</b> <span class="tag ' + (v.status === 'approved' ? 'ok' : 'warn') + '">' + esc(v.status) + '</span><div class="meta">' + esc(v.file || '') + (t ? ' · ' + esc(t.name) : '') + ' · said ' + esc(v.said || '') + '</div><div class="actions" style="margin-top:6px"><button class="btn sm ghost" data-act="asset-status" data-v="' + esc(v.id) + '">' + (v.status === 'approved' ? 'Mark unreviewed' : 'Approve') + '</button><button class="btn sm ghost" data-act="archive-asset" data-v="' + esc(v.id) + '">Archive</button></div></div></li>'; }).join('') + '</ul></div>';
+    h += '<div class="card"><ul class="list">' + items.map(function (v) { var t = topicById(v.topic); return '<li class="item"><div class="body"><b>' + linkOrText(v.base, v.title) + '</b> <span class="tag ' + (v.status === 'approved' ? 'ok' : 'warn') + '">' + esc(v.status) + '</span> ' + editTag(v) + editBlock(v) + '<div class="meta">' + esc(v.file || '') + (t ? ' · ' + esc(t.name) : '') + ' · said ' + esc(v.said || '') + '</div><div class="actions" style="margin-top:6px"><button class="btn sm ghost" data-act="asset-status" data-v="' + esc(v.id) + '">' + (v.status === 'approved' ? 'Mark unreviewed' : 'Approve') + '</button><button class="btn sm ghost" data-act="archive-asset" data-v="' + esc(v.id) + '">Archive</button></div></div></li>'; }).join('') + '</ul></div>';
     return h + '</div>';
   };
 
@@ -834,7 +1078,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     var h = top() + '<div class="wrap"><div class="row between"><h1>Log</h1><button class="btn primary" data-act="add-log">Add</button></div><p class="dim">Two kinds of rows. Ledger: a complaint, correction or good idea, with the fix and its status, so nothing gets lost when a chat runs long. Call: a decision an AI made without asking you, what it chose, and what changed.</p>' +
       '<div class="seg" style="margin-bottom:12px">' + [['all', 'All'], ['ledger', 'Ledger'], ['call', 'Calls']].map(function (s) { return '<button data-act="log-filter" data-v="' + s[0] + '" class="' + (f === s[0] ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>';
     if (!items.length) return h + '<div class="card empty">Nothing logged yet.</div></div>';
-    h += '<div class="card"><ul class="list">' + items.map(function (l) { return '<li class="item"><div class="body"><span class="tag">' + esc(l.type) + '</span> <span class="tag ' + (l.status === 'done' ? 'ok' : 'warn') + '">' + esc(l.status || 'open') + '</span><div style="margin-top:4px">' + esc(l.text) + '</div>' + (l.fix ? '<div class="small dim">Fix: ' + esc(l.fix) + '</div>' : '') + '<div class="meta">said ' + esc(l.said || '') + '</div><div class="actions" style="margin-top:6px"><button class="btn sm ghost" data-act="log-done" data-v="' + esc(l.id) + '">' + (l.status === 'done' ? 'Reopen' : 'Mark done') + '</button></div></div></li>'; }).join('') + '</ul></div>';
+    h += '<div class="card"><ul class="list">' + items.map(function (l) { return '<li class="item"><div class="body"><span class="tag">' + esc(l.type) + '</span> <span class="tag ' + (l.status === 'done' ? 'ok' : 'warn') + '">' + esc(l.status || 'open') + '</span> ' + editTag(l) + editBlock(l) + '<div style="margin-top:4px">' + esc(l.text) + '</div>' + (l.fix ? '<div class="small dim">Fix: ' + esc(l.fix) + '</div>' : '') + '<div class="meta">said ' + esc(l.said || '') + '</div><div class="actions" style="margin-top:6px"><button class="btn sm ghost" data-act="log-done" data-v="' + esc(l.id) + '">' + (l.status === 'done' ? 'Reopen' : 'Mark done') + '</button></div></div></li>'; }).join('') + '</ul></div>';
     return h + '</div>';
   };
 
@@ -895,8 +1139,31 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   var SIGNS = {
     mercury: '<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M6.5 2.5a5.5 5.5 0 0 0 11 0"/><circle cx="12" cy="13.5" r="6"/><path d="M12 19.5V32M7.5 26h9"/></svg>',
     jupiter: '<svg viewBox="0 0 26 34" aria-hidden="true"><path d="M3.5 9.5a5 5 0 0 1 9.5 1.8c0 5.2-5.6 9.6-9.5 13.2H23M18.5 3.5V32"/></svg>',
-    neptune: '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 23V6M3 3v5a7 7 0 0 0 14 0V3M10 2v4M7 19h6"/></svg>'
+    neptune: '<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M10 23V6M3 3v5a7 7 0 0 0 14 0V3M10 2v4M7 19h6"/></svg>',
+    mars: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="14.5" r="6.5"/><path d="M14.1 9.9 21 3M15 3h6v6"/></svg>',
+    aries: '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M13 24V11C13 5.5 9.5 2.5 6.3 2.5 3.6 2.5 2 4.6 2 7.1 2 9.6 3.8 11.3 5.8 11.3M13 11c0-5.5 3.5-8.5 6.7-8.5 2.7 0 4.3 2.1 4.3 4.6 0 2.5-1.8 4.2-3.8 4.2"/></svg>'
   };
+  // ---------- looks (owner build only: python3 build.py --looks givre,mars). Device-local, never synced. ----------
+  var LOOK_KEY = 'polaris.look', LOOK_FIELDS = ['planet', 'resident', 'residentHalf', 'residentClosed', 'accent', 'sign', 'ring', 'dot', 'signImg', 'rar'];
+  function lookList() { return (window.POLARIS_ART || {}).looks || null; }
+  function lookNow() { var L = lookList(); if (!L) return ''; var v = ''; try { v = localStorage.getItem(LOOK_KEY) || ''; } catch (e) {} return L[v] ? v : window.POLARIS_ART.look; }
+  function applyLook(id) {
+    var A = window.POLARIS_ART, L = lookList(), l = L && L[id]; if (!l) return;
+    LOOK_FIELDS.forEach(function (k) { A[k] = l[k] || (k === 'ring' || k === 'dot' ? null : ''); }); A.look = id;
+    var st = document.documentElement.style; Object.keys(L).forEach(function (k) { Object.keys(L[k].palette || {}).forEach(function (v) { st.removeProperty(v); }); });
+    Object.keys(l.palette || {}).forEach(function (v) { st.setProperty(v, l.palette[v]); });
+    // whole-app theme: CSS keys off html[data-look]; only the mars look has rules; any other id falls back to the violet defaults
+    var de = document.documentElement; de.setAttribute('data-look', id);
+    var tc = document.querySelector('meta[name=theme-color]'); if (tc) { var bg = getComputedStyle(de).getPropertyValue('--bg').trim(); if (bg) tc.setAttribute('content', bg); }
+    window.__starRGB = getComputedStyle(de).getPropertyValue('--star').trim();
+  }
+  function signHtml(A) { return A.signImg ? '<img src="' + A.signImg + '" alt="">' : (SIGNS[A.sign] || ''); }
+  function lookCard() {
+    var L = lookList(), cur = lookNow(); if (!L) return '';
+    return '<div class="card"><h2>Look</h2><p class="small dim">Which planet and character your Home shows. Saved on this device only.</p><div class="looks" role="group" aria-label="Look">' + Object.keys(L).map(function (k) {
+      var l = L[k]; return '<button type="button" class="btn look-opt' + (k === cur ? ' on' : '') + '" data-act="look" data-v="' + k + '" aria-pressed="' + (k === cur) + '"><span class="look-thumb" aria-hidden="true"><i class="lt-p" style="--art:url(' + esc(l.planet) + ')"></i><i class="lt-r" style="--res:url(' + esc(l.resident) + ')"></i></span><span>' + esc(l.label) + '</span></button>';
+    }).join('') + '</div></div>';
+  }
   var PROJECTS_CHIP = '<span class="projects-chip" role="img" aria-label="Projects, in the Claude sidebar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h10M5.5 7.5h13"/><rect x="4" y="10.5" width="16" height="9.5" rx="2.5"/><path d="M4 13.5h16"/></svg>Projects</span>';
   function harvestCard(dismiss) {
     return '<div class="card harvest"><h3>Catch up your old chats <span class="faint small">optional</span></h3>' +
@@ -912,9 +1179,13 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     var on = S.settings.dataMode === 'pair' && pairStore(), P = S.settings.pair || {};
     var h = '<div class="card sync" id="sync">' + (intro || '<h2>Sync my devices</h2>');
     if (on) {
-      h += '<p class="small"><span class="tag ok">On</span> Your phone and computer stay in step on their own. ' + (P.at ? 'Last synced ' + fmtDay(P.at) + '.' : '') + '</p>' +
+      h += '<p class="small"><span class="tag ok">On</span> Your phone and computer stay in step on their own. ' + '</p>' + (syncStatus() || (P.at ? '<p class="small dim">Last synced ' + esc(fmtAt(P.at)) + '</p>' : '')) +
         '<div class="row"><button class="btn primary" data-act="pair-now">Sync now</button><button class="btn" data-act="pair-show">' + (ui.pairShow ? 'Hide my code' : 'Show my code') + '</button><button class="btn ghost sm" data-act="pair-off">Turn off on this device</button></div>';
-      if (ui.pairShow) h += '<div class="codebox"><p class="small dim">Your code. Send it to your other device, then on that device: Sync my devices, I have a code, paste, Join. <b>Save it in Notes or Passwords too</b>: it is also your recovery code for a new phone. Keep it private, like a password.</p><textarea readonly id="pair-code" aria-label="Your sync code">' + esc(pairStore()) + '</textarea><div class="row"><button class="btn primary" data-act="pair-share">Share code</button><button class="btn" data-act="pair-copy">Copy code</button></div></div>';
+      if (ui.pairShow) h += '<div class="codebox"><p class="small dim">Your code. Send it to your other device, then on that device: Sync my devices, I have a code, paste, Join. <b>Save it in Notes or Passwords too</b>: it is also your recovery code for a new phone. Keep it private, like a password.</p><textarea readonly id="pair-code" aria-label="Your sync code">' + esc(pairStore()) + '</textarea><div class="row"><button class="btn primary" data-act="pair-share">Share code</button><button class="btn" data-act="pair-copy">Copy code</button>' + (recCheck() ? '' : '<button class="btn ghost" data-act="rec-open">I saved it, check it</button>') + '</div></div>';
+      var checked = recCheck();
+      if (ui.recCheck) h += '<div class="codebox" id="rec"><h3 style="margin:0 0 4px">Check my recovery code</h3><p class="small dim">Paste the code from where you saved it, like Notes or Passwords. polaris tells you if it matches this device. It does not show the code here.</p><textarea id="rec-in" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="polaris1-..." aria-label="Paste your saved recovery code"></textarea><div class="row"><button class="btn primary" data-act="rec-check">Check</button><button class="btn ghost" data-act="rec-cancel">Not now</button></div></div>';
+      else if (checked) h += '<p class="small dim" id="rec-line"><span class="tag ok">Checked</span> Your saved recovery code matched on ' + fmtDay(checked) + '. <button class="linkish" data-act="rec-open">Check again</button></p>';
+      else h += '<p class="small" id="rec-line"><span class="tag warn">Not checked</span> Make sure the code you saved really works. <button class="linkish" data-act="rec-open">Check my recovery code</button></p>';
     } else if (ui.pairJoin) {
       h += '<p class="small dim">Paste the code from your other device. Everything here stays and is merged in, nothing is replaced.</p><textarea id="pair-in" placeholder="polaris1-..." aria-label="Paste your sync code"></textarea><div class="row"><button class="btn primary" data-act="pair-join">Join</button><button class="btn ghost" data-act="pair-cancel">Cancel</button></div>';
     } else {
@@ -952,8 +1223,8 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   function welcome() {
     var A = window.POLARIS_ART || {}, pArt = S.settings.planetArt || A.planet, rArt = S.settings.residentArt || A.resident, J = jumpTopic(), nm = S.profile.name;
     var blink = !S.settings.residentArt && A.residentHalf && A.residentClosed;
-    var res = rArt ? '<div class="resident w-res' + (blink ? ' blinks' : '') + '" role="img" aria-label="' + esc(nm ? nm + ', your polaris resident' : 'Your polaris resident') + '"><i style="--res:url(' + esc(rArt) + ')"></i>' + (blink ? '<i class="h" style="--res:url(' + esc(A.residentHalf) + ')"></i><i class="c" style="--res:url(' + esc(A.residentClosed) + ')"></i>' : '') + '</div>' : '';
-    var sign = SIGNS[A.sign] || '';
+    var res = rArt ? '<div class="resident w-res' + (blink ? ' blinks' : '') + '"' + (A.rar ? ' style="--rar:' + esc(A.rar) + '"' : '') + ' role="img" aria-label="' + esc(nm ? nm + ', your polaris resident' : 'Your polaris resident') + '"><i style="--res:url(' + esc(rArt) + ')"></i>' + (blink ? '<i class="h" style="--res:url(' + esc(A.residentHalf) + ')"></i><i class="c" style="--res:url(' + esc(A.residentClosed) + ')"></i>' : '') + '</div>' : '';
+    var sign = signHtml(A);
     return '<section class="welcome" aria-labelledby="w-h" style="--pglow:' + esc(A.accent || '#8a74ff') + '">' +
       '<div class="w-art">' + '<div class="w-planet' + (pArt ? '' : ' none') + '"' + (pArt ? ' style="--art:url(' + esc(pArt) + ')"' : '') + '>' + '' + '</div>' + (sign ? '<span class="w-sign">' + sign + '</span>' : '') + res + '</div>' +
       '<div class="w-copy">' + (A.lockup ? '<img class="w-lock" src="' + A.lockup + '" alt="polaris by Gugui" width="640" height="203">' : '') +
@@ -1093,17 +1364,46 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     return top() + '<div class="wrap" style="max-width:720px"><h1>Guide</h1><p class="dim">Everything you need, in ten short parts.</p>' + ch.map(function (c, i) { return '<details class="ch"' + (i === 0 ? ' open' : '') + '><summary>' + (i + 1) + '. ' + c[0] + '</summary>' + c[1] + '</details>'; }).join('') + '<p class="faint small" style="margin-top:18px">polaris by Gugui · <a href="https://argorodrigo.com" target="_blank" rel="noopener">argorodrigo.com</a></p></div>';
   };
 
+  function recapCard() {
+    var last = S.reviews.length ? S.reviews[S.reviews.length - 1].at : '', since = last || S.settings.setupAt || (S.profile && S.profile.created) || '';
+    var r = C.recap(S, since, deviceId()), h = '<div class="card recap"><div class="row between"><h3 style="margin:0">Since your last review</h3><span class="small dim">' + (last ? 'reviewed ' + esc(fmtAt(last)) : '') + '</span></div>';
+    if (!r.total) return h + '<p class="small dim" style="margin:6px 0 0">Nothing new since ' + (last ? 'your last review' : 'setup') + '.</p></div>';
+    var li = [];
+    r.topics.forEach(function (t) { li.push('<li class="item"><div class="body"><a href="#topic/' + esc(t.id) + '"><b>' + esc(t.name) + '</b></a> <span class="tag">' + t.n + ' line' + (t.n > 1 ? 's' : '') + '</span>' + t.items.map(function (x) { return '<div class="small dim">' + esc(x) + '</div>'; }).join('') + (t.n > t.items.length ? '<div class="small faint">and ' + (t.n - t.items.length) + ' more</div>' : '') + '</div></li>'); });
+    if (r.inbox.n) li.push('<li class="item"><div class="body"><a href="#inbox"><b>Inbox</b></a> <span class="tag">' + r.inbox.n + ' new</span>' + r.inbox.items.map(function (x) { return '<div class="small dim">' + esc(x) + '</div>'; }).join('') + '</div></li>');
+    if (r.waitAdded || r.waitCleared) li.push('<li class="item"><div class="body"><a href="#waiting"><b>Waiting</b></a> ' + (r.waitAdded ? '<span class="tag">' + r.waitAdded + ' added</span> ' : '') + (r.waitCleared ? '<span class="tag ok">' + r.waitCleared + ' cleared</span>' : '') + '</div></li>');
+    if (r.log) li.push('<li class="item"><div class="body"><a href="#log"><b>Log</b></a> <span class="tag">' + r.log + ' new row' + (r.log > 1 ? 's' : '') + '</span></div></li>');
+    return h + '<ul class="list" style="margin-top:6px">' + li.join('') + '</ul>' + (r.other ? '<p class="small dim" style="margin:6px 0 0">' + r.other + ' of these came from your other device.</p>' : '') + '<div class="row" style="margin-top:10px"><button class="btn sm" data-act="recap-done">Mark reviewed</button></div></div>';
+  }
+
+  function fmtSize(b) { return b >= 1048576 ? (b / 1048576).toFixed(b >= 10485760 ? 0 : 1) + ' MB' : b >= 1073741824 ? '' : Math.round(b / 1024) + ' KB'; }
+  function fmtRoom(b) { return b >= 1073741824 ? (b / 1073741824).toFixed(1).replace(/\.0$/, '') + ' GB' : fmtSize(b); }
+  function quotaText(kb) {
+    var used = fmtSize(Store.size());
+    if (Store.backend === 'ls') return 'Using about ' + used + ' of roughly 5 MB browser storage.';
+    return 'Using about ' + used + (Store.quota ? ' of the ' + fmtRoom(Store.quota) + ' this browser allows polaris.' : ' on this device.');
+  }
   V.settings = function () {
-    var gh = S.settings.gh, tok = Store.token(), kb = Math.round(Store.size() / 1024), pct = Math.min(100, Math.round(kb / 50));
+    var gh = S.settings.gh, tok = Store.token(), kb = Math.round(Store.size() / 1024), pct = Store.quota ? Math.min(100, Math.max(kb ? 1 : 0, Math.round(Store.size() / Store.quota * 100))) : 0;
     var h = top() + '<div class="wrap" style="max-width:720px"><h1>Settings</h1>';
     h += '<div class="card"><h2>Your data</h2><div class="seg" style="margin:6px 0 10px"><button data-act="mode" data-v="device" class="' + (S.settings.dataMode !== 'github' ? 'on' : '') + '">On this device</button><button data-act="mode" data-v="github" class="' + (S.settings.dataMode === 'github' ? 'on' : '') + '">GitHub sync</button></div>' +
-      '<div class="small dim">Using about ' + kb + ' KB of roughly 5 MB browser storage.</div><div class="meter" style="margin:6px 0 10px"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="small dim">Last backup: ' + fmtDay(S.meta.lastBackup) + (S.settings.dataMode === 'github' ? ' · Last sync: ' + fmtDay(S.meta.lastSync) : '') + '</div></div>';
+      '<div class="small dim" id="quota-line">' + quotaText(kb) + '</div><div class="meter" style="margin:6px 0 10px"><i style="width:' + pct + '%"></i></div>' +
+      (S.settings.dataMode === 'github' ? syncStatus() : '') + '<div class="small dim">Last backup: ' + fmtDay(S.meta.lastBackup) + (S.settings.dataMode === 'github' ? ' · Last sync: ' + fmtDay(S.meta.lastSync) : '') + '</div></div>';
+    h += lookCard();
     if (S.settings.dataMode === 'github') h += '<div class="card"><h2>GitHub sync</h2><p class="small dim">Use a private repo and a fine-grained token limited to that repo with Contents: Read and write. <a href="#guide">How</a></p>' +
       '<div class="row"><div style="flex:1;min-width:140px"><label for="gh-owner">Owner</label><input type="text" id="gh-owner" value="' + esc(gh.owner) + '" placeholder="your-github-name" autocapitalize="off"></div><div style="flex:1;min-width:140px"><label for="gh-repo">Repo</label><input type="text" id="gh-repo" value="' + esc(gh.repo) + '" placeholder="my-polaris" autocapitalize="off"></div></div>' +
       '<div class="row"><div style="flex:1;min-width:140px"><label for="gh-branch">Branch</label><input type="text" id="gh-branch" value="' + esc(gh.branch) + '"></div><div style="flex:1;min-width:140px"><label for="gh-path">File</label><input type="text" id="gh-path" value="' + esc(gh.path) + '"></div></div>' +
       '<label for="gh-token">Token ' + (tok ? '(saved on this device)' : '') + '</label><input type="password" id="gh-token" placeholder="' + (tok ? '••••••••  leave blank to keep' : 'github_pat_…') + '" autocomplete="off">' +
       '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="gh-save-sync">Save and sync now</button>' + (tok ? '<button class="btn danger" data-act="gh-forget">Forget token</button>' : '') + '</div></div>';
+    if (lookList()) h += (function () {  // the feed card is for the owner build only; friends' editions have no feed
+      var fc = feedCfg(), ft = feedToken();
+      return '<div class="card" id="feed-card"><h2>Feed from my repos</h2><p class="small dim">Pulls your polaris feed from a private repo you own, read only. Make a fine-grained token for that one repo with Contents set to Read-only. It stays on this device only: it is never synced and never goes into a backup or export. polaris checks on open and every 30 minutes while it is open, and never writes to GitHub with it.</p>' +
+        '<div class="row"><div style="flex:1;min-width:180px"><label for="fd-repo">Owner / repo</label><input type="text" id="fd-repo" value="' + esc(fc.slug) + '" autocapitalize="off" spellcheck="false"></div><div style="flex:1;min-width:180px"><label for="fd-path">Path</label><input type="text" id="fd-path" value="' + esc(fc.path) + '" autocapitalize="off" spellcheck="false"></div></div>' +
+        '<label for="fd-token">Read-only token ' + (ft ? '(saved on this device)' : '') + '</label><input type="password" id="fd-token" placeholder="' + (ft ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022  leave blank to keep' : 'github_pat_\u2026') + '" autocomplete="off">' +
+        '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="feed-save">Save and pull now</button><button class="btn" data-act="feed-pull">Pull now</button>' + (ft ? '<button class="btn danger" data-act="feed-forget">Forget token</button>' : '') + (fc.held ? '<button class="btn primary" data-act="feed-apply">Apply ' + fc.held.n + ' removals</button>' : '') + '</div>' +
+        '<p class="small dim" id="feed-status" style="margin-top:10px">' + feedStatus() + '</p></div>';
+    })();
+    h += dropCard();
     h += syncCard();
     h += '<div class="card"><h2>Switch devices</h2><p class="small dim">Your phone is your polaris; your computer is where Claude works. To bring everything over to another device: tap <b>Copy my polaris</b> here, then on the other device tap <b>Paste from my other device</b>. On an iPhone and Mac with the same Apple ID, what you copy on one pastes on the other. Nothing is overwritten: both sides are merged. Want it to happen by itself? Turn on <a href="#guide">GitHub sync</a> (Guide, Keep your phone and computer in sync).</p><div class="row"><button class="btn primary" data-act="move-copy">Copy my polaris</button><button class="btn" data-act="move-paste">Paste from my other device</button></div></div>';
     h += '<div class="card"><h2>Backup and export</h2><div class="row"><button class="btn primary" data-act="export-json">Export backup (.json)</button><button class="btn" data-act="export-md">Export Markdown (.zip)</button><label class="btn" style="margin:0;color:var(--ink)">Import backup<input type="file" id="imp" accept=".json,application/json" hidden></label></div><p class="small dim">Import merges into what you have. Nothing here is overwritten without asking.</p></div>';
@@ -1155,11 +1455,22 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   // ---------- actions ----------
   function findLine(t, id) { var hit = null; ['start', 'decisions', 'ideas', 'questions', 'conflicts', 'sources', 'progress'].forEach(function (c) { (t[c] || []).forEach(function (x) { if (x.id === id) hit = { list: c, x: x }; }); }); return hit; }
   function touch(o) { o.updated = C.now(); return o; }
-  function newItem(o) { o.id = C.uid(); o.created = C.now(); o.updated = C.now(); return o; }
+  function newItem(o) { o.id = C.uid(); o.created = C.now(); o.updated = C.now(); o.dev = deviceId(); return o; }
   function ensureTopic(name) { var t = topicByName(name); if (t) return t; t = C.emptyTopic(name); S.topics.push(t); return t; }
 
-  function applyInbox(i, topicId) {
-    var t = topicId && topicId !== '#' ? topicById(topicId) : (i.topic ? ensureTopic(i.topic) : null);
+  // One filing policy: a named topic that does not exist yet is never auto-created.
+  // The item waits in the Inbox as held until the person taps Make this topic (opts.make) or picks another topic.
+  function needsNewTopic(i) { return !!(i && i.topic && !topicByName(i.topic)); }
+  function applyInbox(i, topicId, opts) {
+    opts = opts || {};
+    var t = topicId && topicId !== '#' ? topicById(topicId) : null;
+    if (!t && i.topic) {
+      t = topicByName(i.topic);
+      if (!t) {
+        if (!opts.make) { i.status = 'held'; touch(i); return 'held'; }
+        t = ensureTopic(i.topic);
+      }
+    }
     var assistant = /^assistant call:/i.test(i.proposal), text = i.proposal.replace(/^assistant call:\s*/i, '');
     var base = { text: text, words: i.words, said: i.said, chat: i.chat, base: i.base };
     if (i.kind === 'waiting') S.waiting.push(newItem({ text: text, topic: t ? t.id : '', said: i.said, base: i.base }));
@@ -1170,7 +1481,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       var co = newItem(base); t.start.push(co); touch(t); if (t.status === 'not started') t.status = 'partly';
       var old = t.start.filter(function (x) { return x !== co && !x.superseded && !x.archived && !x.locked; });
       i.status = 'applied'; touch(i); save();
-      if (old.length && !ui.bulk) { askSupersede(t, co, old); return 'asked'; }
+      if (old.length && (!ui.bulk || ui.ask)) { askSupersede(t, co, old); return 'asked'; }
       return true;
     }
     else {
@@ -1184,7 +1495,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       if (assistant && list === 'decisions') S.log.push(newItem({ type: 'call', text: text, fix: '', said: i.said, status: 'open' }));
       if (list === 'start') {
         var older = t.start.filter(function (x) { return x !== o && !x.superseded && !x.archived && !x.locked; });
-        if (older.length && !ui.bulk) { i.status = 'applied'; touch(i); save(); askSupersede(t, o, older); return 'asked'; }
+        if (older.length && (!ui.bulk || ui.ask)) { i.status = 'applied'; touch(i); save(); askSupersede(t, o, older); return 'asked'; }
       }
     }
     i.status = 'applied'; touch(i); return true;
@@ -1199,12 +1510,23 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     }
     touch(t); if (t.status === 'not started') t.status = 'partly';
   }
-  function applyAll(list) {
-    ui.bulk = true; var n = 0;
-    list.forEach(function (i) { if (i.status !== 'proposed' && i.status !== 'held') return; if (applyInbox(i, '') === true) n++; });
-    ui.bulk = false; save(); return n;
+  // opts.ask: queue the "Does this replace anything?" prompt for each filed line (one at a time).
+  // opts.make: create topics that do not exist yet (setup jumpstart only).
+  // returns the number filed; ui.heldNew lists the held count and topic names after the call.
+  function applyAll(list, opts) {
+    opts = opts || {}; ui.bulk = true; ui.ask = !!opts.ask; var n = 0, heldNames = [], heldN = 0;
+    list.forEach(function (i) {
+      if (i.status !== 'proposed' && i.status !== 'held') return;
+      var r = applyInbox(i, '', { make: opts.make });
+      if (r === true || r === 'asked') n++;
+      else if (r === 'held') { heldN++; if (heldNames.indexOf(i.topic) < 0) heldNames.push(i.topic); }
+    });
+    ui.bulk = false; ui.ask = false; ui.heldNew = { n: heldN, names: heldNames }; save(); return n;
   }
-  function askSupersede(t, o, older) {
+  var supQ = [];
+  function nextSup() { if (supQ.length && !document.getElementById('scrim')) { var q = supQ.shift(); showSup(q.t, q.o, q.older); } }
+  function askSupersede(t, o, older) { supQ.push({ t: t, o: o, older: older }); nextSup(); }
+  function showSup(t, o, older) {
     modal('<h2>Does this replace anything?</h2><p class="dim">New line: ' + esc(o.text) + '</p><p class="small dim">Tick any older Start here line it replaces. They stay in the record, crossed out. Newest dated statement wins.</p>' + older.map(function (x) { return '<label class="check"><input type="checkbox" value="' + esc(x.id) + '" class="sup-pick"><span>' + esc(x.text) + ' <span class="faint">· ' + esc(x.said) + '</span></span></label>'; }).join('') + '<div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-act="close">Nothing</button><button class="btn primary" data-act="form-save">Mark superseded</button></div>');
     pending = function () { [].forEach.call(document.querySelectorAll('.sup-pick:checked'), function (c) { var h = findLine(t, c.value); if (h) { h.x.superseded = true; h.x.supersededBy = o.id; touch(h.x); } }); touch(t); return true; };
   }
@@ -1239,7 +1561,30 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   function b64u(buf) { var s = '', a = new Uint8Array(buf); for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
   function unb64u(s) { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
   function hex(buf) { return Array.prototype.map.call(new Uint8Array(buf), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
-  function pairStore(v) { try { if (v === undefined) return localStorage.getItem(PAIR_KEY) || ''; if (v) localStorage.setItem(PAIR_KEY, v); else localStorage.removeItem(PAIR_KEY); } catch (e) { return ''; } }
+  function pairStore(v) {
+    try {
+      if (v === undefined) return localStorage.getItem(PAIR_KEY) || '';
+      if ((localStorage.getItem(PAIR_KEY) || '') !== (v || '')) recCheck(null);  // a different code has not been checked yet
+      if (v) localStorage.setItem(PAIR_KEY, v); else localStorage.removeItem(PAIR_KEY);
+    } catch (e) { return ''; }
+  }
+  // "Check my recovery code": device-local only. Holds a date, never the code.
+  var REC_KEY = 'polaris.recoveryCheckedAt';
+  function recCheck(v) { try { if (v === undefined) return localStorage.getItem(REC_KEY) || ''; if (v) localStorage.setItem(REC_KEY, v); else localStorage.removeItem(REC_KEY); return true; } catch (e) { return v === undefined ? '' : false; } }
+  function codeOf(s) { var m = String(s || '').replace(/\s+/g, '').match(/polaris1-[A-Za-z0-9_-]{43}-[a-f0-9]{4}/); return m ? m[0] : ''; }
+  function sameCode(a, b) { if (!a || !b || a.length !== b.length) return false; var d = 0; for (var i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i); return d === 0; }
+  function checkRecovery() {
+    var el = document.getElementById('rec-in'), typed = el ? el.value : '';
+    if (el) el.value = '';  // the pasted code does not stay on screen
+    var got = codeOf(typed), mine = pairStore();
+    typed = '';
+    if (!mine) return toast('Sync is not on here, so there is no code to check.');
+    if (!got) return toast('That does not look like a polaris code. Paste the whole code, starting with polaris1-', 5000);
+    if (!sameCode(got, mine)) { got = ''; return toast('That code does not match this device. Check the copy you saved, then try again.', 5000); }
+    got = '';
+    var ok = recCheck(C.now()); ui.recCheck = false; render();
+    toast(ok ? 'It matches. Your saved code will bring polaris back on a new device.' : 'It matches, but this device could not note that.', 5000);
+  }
   function cryptoOk() { return !!(window.crypto && crypto.subtle && window.isSecureContext); }
   function makeCode(secret) {
     return crypto.subtle.digest('SHA-256', secret).then(function (h) { return 'polaris1-' + b64u(secret) + '-' + hex(h).slice(0, 4); });
@@ -1260,68 +1605,108 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       ]).then(function (r) { return { id: hex(r[0]), token: b64u(r[1]), key: r[2] }; });
     });
   }
+  // Sealed payloads: AES-GCM over either plain JSON (older copies, first byte "{") or MAGIC + gzip(JSON) (bigger records).
+  var MAGIC = [80, 90, 49, 58], GZIP_OVER = 1536 * 1024;  // "PZ1:"
+  function gzipOk() { return typeof CompressionStream === 'function' && typeof DecompressionStream === 'function'; }
+  function pipe(bytes, stream) {
+    var w = stream.writable.getWriter();
+    w.write(bytes).catch(function () {}); w.close().catch(function () {});
+    return new Response(stream.readable).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function pack(obj) {
+    var raw = enc.encode(JSON.stringify(obj));
+    // gzip only a record too big to travel plain: devices on an older polaris cannot read a gzip-marked copy (they fail with "Unexpected token 'P'"), so a normal-size record stays plain JSON
+    if (!gzipOk() || raw.length < GZIP_OVER) return Promise.resolve(raw);
+    return pipe(raw, new CompressionStream('gzip')).then(function (gz) { var out = new Uint8Array(MAGIC.length + gz.length); out.set(MAGIC, 0); out.set(gz, MAGIC.length); return out; }, function () { return raw; });
+  }
+  function unpack(pt) {
+    var b = new Uint8Array(pt), zipped = MAGIC.every(function (m, i) { return b[i] === m; });
+    if (!zipped) return Promise.resolve(JSON.parse(dec.decode(b)));
+    if (!gzipOk()) { var ue = new Error('This device is too old to open the synced copy yet. Update iOS (Settings, General, Software Update), or your browser, then open polaris again. Nothing is lost.'); ue.needUpdate = true; throw ue; }
+    return pipe(b.subarray(MAGIC.length), new DecompressionStream('gzip')).then(function (raw) { return JSON.parse(dec.decode(raw)); });
+  }
   function seal(v, rev, obj) {
     var iv = crypto.getRandomValues(new Uint8Array(12));
-    return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: enc.encode('pv1:' + v.id + ':' + rev) }, v.key, enc.encode(JSON.stringify(obj)))
+    return pack(obj).then(function (bytes) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: enc.encode('pv1:' + v.id + ':' + rev) }, v.key, bytes); })
       .then(function (ct) { return { iv: b64u(iv), ct: b64u(ct) }; });
   }
   function unseal(v, rev, box) {
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(box.iv), additionalData: enc.encode('pv1:' + v.id + ':' + rev) }, v.key, unb64u(box.ct))
-      .then(function (pt) { return JSON.parse(dec.decode(pt)); }, function () { throw new Error('Could not unlock the synced copy. Check the code.'); });
+      .then(function (pt) { return unpack(pt); }, function () { throw new Error('Could not unlock the synced copy. Check the code.'); });
   }
   function api(v, method, qs, body) {
     return fetch('/api/vault?id=' + v.id + (qs || ''), { method: method, cache: 'no-store', headers: Object.assign({ Authorization: 'Bearer ' + v.token }, body ? { 'Content-Type': 'application/json' } : {}), body: body ? JSON.stringify(body) : undefined })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j.status = r.status; return j; }); });
   }
-  var vaultP = null;
+  var vaultP = null, updToasted = false;
   function vault() { var c = pairStore(); if (!c) return Promise.resolve(null); if (!vaultP) vaultP = readCode(c).then(derive); return vaultP; }
-  function snapshot() { try { localStorage.setItem('polaris.snapshot', JSON.stringify({ at: C.now(), state: S })); } catch (e) {} }
+  function snapshot() { Store.snap({ at: C.now(), state: S }); }
+  // What goes into the encrypted device-sync payload: his own items and his edits. Feed items that he has not edited
+  // stay out: every device pulls the feed itself, so carrying 4,700 of them would only fill the 4 MiB cap.
+  function keepSync(x) { return !(x && x.src === 'feed' && !x.edit); }
+  function syncView(st) {
+    var o = {}; Object.keys(st).forEach(function (k) { o[k] = st[k]; });
+    o.topics = (st.topics || []).map(function (t) { var c = {}; Object.keys(t).forEach(function (k) { c[k] = t[k]; }); LISTS.forEach(function (l) { if (Array.isArray(t[l])) c[l] = t[l].filter(keepSync); }); return c; });
+    FLISTS.forEach(function (k) { if (Array.isArray(st[k])) o[k] = st[k].filter(keepSync); });
+    return o;
+  }
   // pull, merge, push; on a stale write, go round again
+  var epoch = 0;  // bumped by reset and pair-off, so a sync already in flight cannot write old data back
   function pairSync(quiet, tries) {
     tries = tries || 0;
     if (syncing && !tries) return Promise.resolve();
     syncing = true;
-    var done = function () { syncing = false; };
+    var done = function () { syncing = false; }, gen = epoch, ran = false;
+    var alive = function () { if (gen !== epoch) { var e = new Error('stopped'); e.stopped = true; throw e; } };
     return vault().then(function (v) {
-      if (!v) { done(); return; }
+      if (!v || gen !== epoch) { done(); return; }
+      ran = true;
       var P = S.settings.pair || (S.settings.pair = {});
       return api(v, 'GET', '&since=' + (P.rev || '')).then(function (g) {
         if (g.status === 404) {
-          if (P.synced) return seal(v, 1, S).then(function (box) { return api(v, 'POST', '', box); }).then(function (r) { if (r.status === 201) { P.rev = 1; P.at = C.now(); S.meta.dirty = false; Store.save(S); } });
+          if (P.synced) return seal(v, 1, syncView(S)).then(function (box) { alive(); return api(v, 'POST', '', box); }).then(function (r) { alive(); if (r.status !== 201) throw new Error('Could not sync just now. Your changes are saved here and will sync later.'); { P.rev = 1; P.at = C.now(); S.meta.dirty = false; Store.save(S); } });
           throw new Error('No synced copy yet. Open polaris on your other device first, so it can finish turning sync on.');
         }
         if (g.status === 401) throw new Error('That code does not match. Copy it again from your other device.');
         if (g.status !== 200) throw new Error('Sync is not reachable right now. Your changes are saved here and will sync later.');
         var theirsPrint = '';
         var step = g.unchanged ? Promise.resolve(false) : unseal(v, g.rev, g).then(function (theirs) {
+          alive();
           if (C.validate(theirs).length) throw new Error('The synced copy is not a polaris file.');
           theirsPrint = C.fingerprint(theirs);
-          var m = C.merge(S, theirs, P.synced ? (P.at || '') : ''); S = m.state; S.settings.pair = P; return m.clashes;
+          var first = !P.synced, m = C.merge(S, theirs, P.synced ? (P.at || '') : ''); S = m.state; S.settings.pair = P; applyRemovedKnown();
+          if (first) {  // restore onto this device: keep what is here, fill in what is missing
+            if (!S.profile.name && theirs.profile && theirs.profile.name) S.profile.name = theirs.profile.name;
+            if (!S.settings.setupDone && S.topics.length) { S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); }
+          }
+          return m.clashes;
         });
         return step.then(function (clashes) {
+          alive();
           var pulled = !g.unchanged, remoteRev = g.rev;
-          var mustPush = S.meta.dirty || (pulled && C.fingerprint(S) !== theirsPrint);
-          var finish = function (rev) { P.rev = rev; P.at = C.now(); P.synced = true; S.meta.dirty = false; S.meta.lastSync = P.at; Store.save(S); render(); if (clashes) toast('Synced. ' + clashes + ' clash' + (clashes > 1 ? 'es' : '') + ' held in your Inbox.', 4000); else if (!quiet) toast('Synced'); };
+          var mustPush = S.meta.dirty || (pulled && C.fingerprint(syncView(S)) !== theirsPrint);
+          var finish = function (rev) { P.rev = rev; P.at = C.now(); P.synced = true; S.meta.dirty = false; S.meta.lastSync = P.at; Store.save(S); render(); if (!Store.ok) throw new Error('This device is out of room'); if (clashes) toast('Synced. ' + clashes + ' clash' + (clashes > 1 ? 'es' : '') + ' held in your Inbox.', 4000); else if (!quiet) toast('Synced'); };
           if (!mustPush) { if (pulled) return finish(remoteRev); P.rev = remoteRev; P.at = C.now(); return; }  // nothing new to send: never write back what we just pulled
-          return seal(v, remoteRev + 1, S).then(function (box) { box.expectedRev = remoteRev; return api(v, 'PUT', '', box); }).then(function (r) {
+          return seal(v, remoteRev + 1, syncView(S)).then(function (box) { box.expectedRev = remoteRev; return api(v, 'PUT', '', box); }).then(function (r) {
+            alive();
             if (r.status === 200) return finish(r.rev);
             if (r.status === 409 && tries < 3) { syncing = false; return pairSync(quiet, tries + 1); }
             throw new Error('Could not sync just now. Your changes are saved here and will sync later.');
           });
         });
       });
-    }).catch(function (e) { if (!quiet) toast(e.message, 5000); throw e; }).then(done, function (e) { done(); if (!quiet) return; });
+    }).then(function (x) { if (ran) syncOk(); return x; }, function (e) { if (e.stopped) throw e; if (e.needUpdate) syncUpdate(); else syncFail(plainErr(e)); if (route.name === 'settings') render(); else paintAlerts(); if (!quiet || (e.needUpdate && !updToasted)) { toast(e.message, 7000); if (e.needUpdate) updToasted = true; } throw e; }).then(done, function (e) { done(); if (!quiet) return; });
   }
   function pairStart() {
     if (!cryptoOk()) return toast('This browser cannot do encrypted sync. Open polaris from its icon or in Safari or Chrome.', 5000);
     var secret = crypto.getRandomValues(new Uint8Array(32));
     return makeCode(secret).then(function (code) {
       return derive(secret).then(function (v) {
-        return seal(v, 1, S).then(function (box) { return api(v, 'POST', '', box); }).then(function (r) {
+        return seal(v, 1, syncView(S)).then(function (box) { return api(v, 'POST', '', box); }).then(function (r) {
           if (r.status !== 201) throw new Error(r.status === 503 ? 'Sync is not reachable right now. Try again in a minute.' : 'Could not turn on sync. Try again.');
           pairStore(code); vaultP = Promise.resolve(v);
           S.settings.dataMode = 'pair'; S.settings.pair = { rev: 1, at: C.now(), synced: true }; S.meta.dirty = false; Store.save(S);
-          ui.pairShow = true; render(); toast('Sync is on. Now share your code to your other device.', 4000);
+          ui.pairShow = true; render(); saved('Sync is on. Now share your code to your other device.', 4000);
         });
       });
     }).catch(function (e) { toast(e.message, 5000); });
@@ -1342,9 +1727,15 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
           });
         });
       });
-    }).then(function () { ui.pairJoin = false; render(); }).catch(function (e) { toast(e.message, 6000); });
+    }).then(function () { ui.pairJoin = false; if (pairStore()) ui.recCheck = true; render(); }).catch(function (e) { toast(e.message, 6000); });
   }
-  function pairOff() { pairStore(null); vaultP = null; S.settings.dataMode = 'device'; S.settings.pair = null; Store.save(S); render(); toast('Sync is off on this device. Everything stays here.'); }
+  function pairOff() { epoch++; pairStore(null); vaultP = null; S.settings.dataMode = 'device'; S.settings.pair = null; Store.save(S); render(); saved('Sync is off on this device. Everything stays here.'); }
+  // Erase this device: the record, the GitHub token, the pair code, the recovery check and every sync marker
+  function eraseDevice() {
+    epoch++; clearTimeout(autoT); vaultP = null; ui.pairShow = false; ui.pairJoin = false; ui.recCheck = false;
+    [TOKEN_KEY, PAIR_KEY, REC_KEY, SYNC_KEY, FEED_TOKEN_KEY, FEED_KEY, DROP_TOKEN_KEY, DROP_KEY, DROP_Q_KEY].forEach(function (k) { try { localStorage.removeItem(k); } catch (e) {} });
+    Store.wipe(); Store.unreadable = false; S = C.emptyState(); Store.save(S);
+  }
   function gh(path, opts) {
     var tok = Store.token(); if (!tok) return Promise.reject(new Error('No token saved on this device.'));
     opts = opts || {}; opts.headers = Object.assign({ Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' }, opts.headers || {});
@@ -1360,7 +1751,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     if (syncing) return; var g = S.settings.gh;
     if (!g.owner || !g.repo) { if (!quiet) toast('Add owner and repo first'); return; }
     if (quiet && !navigator.onLine) return;
-    syncing = true; if (!quiet) toast('Syncing…');
+    syncing = true; if (!quiet) toast('Syncing…'); var gen = epoch;
     var path = '/repos/' + encodeURIComponent(g.owner) + '/' + encodeURIComponent(g.repo) + '/contents/' + g.path.split('/').map(encodeURIComponent).join('/');
     var ref = '?ref=' + encodeURIComponent(g.branch || 'main'), merged = 0;
     function push(sha) {
@@ -1369,30 +1760,407 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       return gh(path, { method: 'PUT', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json' } });
     }
     gh(path + ref).then(function (remote) {
+      if (gen !== epoch) return null;
       var sha = remote ? remote.sha : null;
       if (remote && sha !== S.meta.lastSyncSha) {
         var theirs; try { theirs = JSON.parse(C.unb64(remote.content)); } catch (e) { throw new Error('The file in your repo is not a polaris file.'); }
         var errs = C.validate(theirs); if (errs.length) throw new Error(errs[0]);
         var m = C.merge(S, theirs, S.meta.lastSync); S = m.state; merged = m.clashes;
       }
+      if (gen !== epoch) return null;
       return push(sha);
     }).then(function (res) {
-      S.meta.lastSync = C.now(); S.meta.lastSyncSha = res && res.content ? res.content.sha : ''; S.meta.lastBackup = C.now(); Store.save(S); render();
-      if (!quiet || merged) toast(merged ? 'Synced. ' + merged + ' clash' + (merged > 1 ? 'es' : '') + ' held in your Inbox.' : 'Synced', 3500);
+      if (gen !== epoch) return;
+      S.meta.lastSync = C.now(); S.meta.lastSyncSha = res && res.content ? res.content.sha : ''; S.meta.lastBackup = C.now(); Store.save(S); if (Store.ok) syncOk(); render();
+      if (Store.ok && (!quiet || merged)) toast(merged ? 'Synced. ' + merged + ' clash' + (merged > 1 ? 'es' : '') + ' held in your Inbox.' : 'Synced', 3500);
     }).catch(function (e) {
+      syncFail(plainErr(e, 'GitHub')); if (route.name === 'settings') render();
       if (quiet && e.status === 409) return;
       toast(e.status === 409 ? 'Changed on another device mid-sync. Try again.' : e.status === 401 ? 'GitHub did not accept the token.' : e.status === 403 ? 'The token cannot write to this repo.' : 'Sync failed: ' + e.message, 4500);
     }).then(function () { syncing = false; });
   }
 
+  // ---------- one merge path for Import backup and the repo feed ----------
+  // A topic you already have under the same name keeps its own record, so homes never double up; items that point at a
+  // topic by id follow it to the topic's id here. Then the normal merge (newer wins, a real clash is held in the Inbox).
+  function remapTopics(j) {
+    var have = {}; live(S.topics).forEach(function (t) { have[C.slug(t.name)] = t.id; });
+    var remap = {};
+    (j.topics || []).forEach(function (t) { var id = have[C.slug(t.name)]; if (id && id !== t.id) { remap[t.id] = id; t.id = id; } });
+    ['waiting', 'vault', 'log', 'reviews'].forEach(function (k) { (j[k] || []).forEach(function (x) { if (x && x.topic && remap[x.topic]) x.topic = remap[x.topic]; }); });
+  }
+  function mergeIncoming(j, since) {
+    remapTopics(j);
+    var m = C.merge(S, j, since || ''); S = m.state; return m;
+  }
+
+  // ---------- feed items are feed-owned; his edits to them are his ----------
+  var LISTS = ['start', 'decisions', 'ideas', 'conflicts', 'questions', 'sources', 'progress'], FLISTS = ['waiting', 'vault', 'log'];
+  // the fields a person can change on a line; two lines with the same pick say the same thing
+  var EF = ['text', 'title', 'words', 'other', 'answer', 'answered', 'status', 'who', 'said', 'chat', 'base', 'file', 'type', 'fix', 'resolution', 'doneOn', 'done', 'superseded', 'locked', 'archived', 'pinned', 'notes'];
+  function pickF(x) { var o = {}; EF.forEach(function (k) { var v = x[k]; if (v !== undefined && v !== null && v !== '' && v !== false) o[k] = v; }); return o; }
+  function sameF(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
+  function sig(x) { var o = {}; Object.keys(x).sort().forEach(function (k) { if (k !== 'updated' && k !== 'src' && k !== 'edit') o[k] = x[k]; }); return JSON.stringify(o); }
+  function findAny(id) {
+    var hit = null;
+    S.topics.forEach(function (t) { LISTS.forEach(function (l) { (t[l] || []).forEach(function (x) { if (x.id === id) hit = { x: x, arr: t[l], list: l, t: t }; }); }); });
+    FLISTS.forEach(function (k) { (S[k] || []).forEach(function (x) { if (x.id === id) hit = { x: x, arr: S[k], list: k, t: x.topic ? topicById(x.topic) : null }; }); });
+    return hit;
+  }
+  function feedIndex() {
+    var idx = {};
+    S.topics.forEach(function (t) { LISTS.forEach(function (l) { (t[l] || []).forEach(function (x) { idx[x.id] = { x: x, arr: t[l], list: l, t: t }; }); }); });
+    FLISTS.forEach(function (k) { (S[k] || []).forEach(function (x) { idx[x.id] = { x: x, arr: S[k], list: k, t: null }; }); });
+    return idx;
+  }
+  function editTexts(o) { return String(o.text || o.title || ''); }
+  // queue what he changed on a feed item: old text, new text, the item id and the time
+  function queueEdit(x, before, after, list, t) {
+    var oldD = {}, newD = {};
+    EF.forEach(function (k) { if (JSON.stringify(before[k]) !== JSON.stringify(after[k])) { if (k in before) oldD[k] = before[k]; if (k in after) newD[k] = after[k]; } });
+    dropAdd({ type: 'edit', item_id: x.id, list: list, topic: t ? { id: t.id, name: t.name } : null, old_text: editTexts(before), new_text: editTexts(after), old: oldD, 'new': newD });
+  }
+  // run an edit on one line; if it is a feed line, keep his version, mark it "edited here" and queue it
+  function tracked(x, list, t, fn) {
+    var b = x && x.src === 'feed' ? pickF(x) : null, r = fn();
+    if (b) {
+      var a = pickF(x); if (sameF(a, b)) return r;
+      if (!x.edit) x.edit = { base: b, at: C.now(), feedNew: null };
+      x.edit.at = C.now();
+      queueEdit(x, b, a, list, t);
+      if (sameF(a, x.edit.base) && !x.edit.feedNew && !x.edit.removed) delete x.edit;  // changed back to the feed's own words
+    }
+    return r;
+  }
+  // the feed spoke about a line he edited: keep his, never overwrite, show both
+  function feedAgainstEdit(x, f, res) {
+    var e = x.edit, fp = pickF(f), cur = pickF(x);
+    if (sameF(fp, cur)) { delete x.edit; x.src = 'feed'; res.marked++; return; }  // the feed caught up: his edit was filed
+    if (sameF(fp, e.base)) { if (e.feedNew) { e.feedNew = null; res.marked++; } return; }  // the feed has not moved since he edited
+    if (!e.feedNew || !sameF(e.feedNew, fp)) { e.feedNew = fp; e.feedAt = f.updated || ''; res.held++; }
+    if (e.removed) e.removed = false;
+  }
+  // The feed merge. Lines from the feed are feed-owned: the feed wins on them. His own captures are never touched.
+  // A feed line he edited keeps his version (marked, queued); the feed's newer version is kept beside it until it is filed.
+  // Retiring old ids: a removed id is dropped only if the line is the feed's (never one he added: those carry a device marker;
+  // never one he touched by hand, which is kept). If he touched it (ticked it done, pinned it, noted it) and a new line with
+  // the same words sits in the same topic, his marks move to the new line in the same step. The whole pull runs on a copy and
+  // swaps in at the end, so counts never dip. If one pull would retire more than a quarter of the feed's lines it is held.
+  var CARRY = ['done', 'doneOn', 'pinned', 'notes', 'answer', 'answered', 'resolution', 'superseded', 'locked', 'archived'];
+  function normText(x) { return String(x.text || x.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim(); }
+  function touchedByHand(x) { return !!(x.edit || (x.updated || '') > (x.created || '')); }
+  function feedIncoming(j, opts) {
+    opts = opts || {};
+    remapTopics(j);
+    delete j.inbox; delete j.reviews;  // the feed never writes into his Inbox or reviews
+    var removed = {}; (Array.isArray(j.removed) ? j.removed : []).forEach(function (id) { if (typeof id === 'string' && id) removed[id] = 1; });
+    var res = { added: 0, changed: 0, removed: 0, held: 0, marked: 0, clashes: 0, carried: 0, kept: 0 };
+    // new lines by topic + words, for carrying his marks over
+    var idx0 = feedIndex(), fresh = {};
+    function key(list, tid, x) { return list + '|' + tid + '|' + normText(x); }
+    (j.topics || []).forEach(function (t) { LISTS.forEach(function (l) { (t[l] || []).forEach(function (f) { if (f && f.id && !idx0[f.id] && !removed[f.id]) (fresh[key(l, t.id, f)] = fresh[key(l, t.id, f)] || []).push(f); }); }); });
+    FLISTS.forEach(function (k) { (j[k] || []).forEach(function (f) { if (f && f.id && !idx0[f.id] && !removed[f.id]) (fresh[key(k, f.topic || '', f)] = fresh[key(k, f.topic || '', f)] || []).push(f); }); });
+    // plan: what would be dropped, carried, kept (no change yet)
+    var plan = { drop: [], carry: [], keep: [], flag: [] }, eligible = 0;
+    Object.keys(idx0).forEach(function (id) { if (!idx0[id].x.dev) eligible++; });
+    Object.keys(removed).forEach(function (id) {
+      var L = idx0[id]; if (!L) return;
+      if (L.x.dev) return;  // his own capture: never
+      if (L.x.edit) { plan.flag.push(L); return; }
+      if (!touchedByHand(L.x)) { plan.drop.push(L); return; }
+      var tid = L.t ? L.t.id : (L.x.topic || ''), f = (fresh[key(L.list, tid, L.x)] || []).shift();  // same words twice in one topic: matched in order
+      if (f) plan.carry.push({ L: L, f: f }); else plan.keep.push(L);
+    });
+    var nDrop = plan.drop.length + plan.carry.length;
+    if (!opts.allowMass && nDrop >= 10 && nDrop > 0.25 * eligible) return { held: { n: nDrop, of: eligible } };
+    // apply, all on a copy, swapped in only if it all went through
+    var keepS = S;
+    try {
+      S = JSON.parse(JSON.stringify(S));
+      var idx = feedIndex(), sidx = {}; Object.keys(idx).forEach(function (id) { sidx[id] = idx[id]; });
+      plan.flag.forEach(function (P0) { var L = sidx[P0.x.id]; if (L && !L.x.edit.removed) { L.x.edit.removed = true; res.held++; } });
+      plan.keep.forEach(function (P0) { var L = sidx[P0.x.id]; if (L) { L.x.dev = L.x.dev || deviceId(); res.kept++; } });  // his, by hand: now plainly his own
+      plan.carry.forEach(function (c) {
+        var f = c.f, o = c.L.x, base = pickF(f), moved = false;
+        CARRY.forEach(function (k) { if (o[k] !== undefined && o[k] !== null && o[k] !== '' && o[k] !== false && JSON.stringify(o[k]) !== JSON.stringify(f[k])) { f[k] = o[k]; moved = true; } });
+        if (moved) { f.src = 'feed'; f.edit = { base: base, at: C.now(), feedNew: null }; queueEdit(f, base, pickF(f), c.L.list, c.L.t); res.carried++; }
+      });
+      plan.carry.concat(plan.drop.map(function (L) { return { L: L }; })).forEach(function (c) {
+        var L = sidx[c.L.x.id]; if (!L) return; var i = L.arr.indexOf(L.x); if (i >= 0) { L.arr.splice(i, 1); res.removed++; }
+      });
+      idx = feedIndex();
+      function handle(arr) {
+        var keep = [];
+        (arr || []).forEach(function (f) {
+          if (!f || typeof f !== 'object' || !f.id || removed[f.id]) return;
+          var L = idx[f.id], hadEdit = !!f.edit;
+          if (!L) { f.src = 'feed'; keep.push(f); res.added++; return; }
+          var x = L.x; f.src = 'feed';
+          if (x.edit) { feedAgainstEdit(x, f, res); return; }
+          if (x.dev) return;  // his own capture, even with a feed id: never touched
+          if (x.src === 'feed') { if (sig(x) !== sig(f)) { L.arr[L.arr.indexOf(x)] = f; L.x = f; res.changed++; } return; }
+          // a copy from before lines were marked (an earlier file import): same words, it is the feed's now
+          if (sig(x) === sig(f)) { x.src = 'feed'; res.marked++; return; }
+          if ((x.updated || '') > (f.updated || '')) {  // he changed it here before this update: his edit stands and is queued
+            x.src = 'feed'; x.edit = { base: pickF(f), at: x.updated || C.now(), feedNew: null };
+            queueEdit(x, pickF(f), pickF(x), L.list, L.t); res.held++; return;
+          }
+          L.arr[L.arr.indexOf(x)] = f; L.x = f; res.changed++;
+        });
+        return keep;
+      }
+      (j.topics || []).forEach(function (t) { LISTS.forEach(function (l) { if (Array.isArray(t[l])) t[l] = handle(t[l]); }); });
+      FLISTS.forEach(function (k) { if (Array.isArray(j[k])) j[k] = handle(j[k]); });
+      var m = C.merge(S, j, ''); S = m.state; res.clashes = m.clashes;
+    } catch (e) { S = keepS; throw e; }
+    return { res: res, removedIds: Object.keys(removed) };
+  }
+  // after a device sync, a line the feed has removed must not come back from an older copy
+  function applyRemovedKnown() {
+    var rm = feedCfg().removed; if (!rm || !rm.length) return 0;
+    var set = {}, n = 0; rm.forEach(function (id) { set[id] = 1; });
+    function f(arr) { if (!Array.isArray(arr)) return arr; var out = arr.filter(function (x) { return !(set[x.id] && !x.dev && !x.edit); }); n += arr.length - out.length; return out; }
+    S.topics.forEach(function (t) { LISTS.forEach(function (l) { t[l] = f(t[l]); }); });
+    FLISTS.forEach(function (k) { S[k] = f(S[k]); });
+    return n;
+  }
+  // chip, line and button helpers for lines he edited
+  function dropQueued(id) { return dropQ().some(function (e) { return e.item_id === id; }); }
+  function editTag(x) { return x.edit ? '<span class="tag edited">edited here</span> ' : ''; }
+  function editBlock(x) {
+    if (!x.edit) return '';
+    var e = x.edit, h = '<div class="feedboth small">' + (dropQueued(x.id) ? 'Waiting to send to your drop repo.' : 'Sent to your drop repo.');
+    if (e.feedNew && !sameF(e.feedNew, pickF(x))) h += '<div class="theirs"><b>The feed now says:</b> ' + esc(editTexts(e.feedNew)) + (e.feedNew.words ? ' <span class="dim">“' + esc(e.feedNew.words) + '”</span>' : '') + '</div><div class="dim">Both stay until your edit is filed.</div><button class="btn sm ghost" data-act="edit-take-feed" data-v="' + esc(x.id) + '">Use the feed\'s</button>';
+    if (e.removed) h += '<div class="theirs">The feed has removed this line. Yours stays until your edit is filed.</div><button class="btn sm ghost" data-act="edit-drop-removed" data-v="' + esc(x.id) + '">Remove it</button>';
+    return h + '</div>';
+  }
+
+  // ---------- feed from my repos (pull only) ----------
+  // Pulls a polaris backup file (the feed) from a repo the user owns with a READ-ONLY token and merges it in through
+  // mergeIncoming. The token and the feed settings live in their own localStorage keys on this device: they are never part
+  // of the record, so they are never synced, never in an export or a backup. This code only ever sends GET requests.
+  var FEED_TOKEN_KEY = 'polaris.feed.token', FEED_KEY = 'polaris.feed', FEED_EVERY = 30 * 60 * 1000, feeding = false;
+  function feedToken(v) {
+    try { if (v === undefined) return localStorage.getItem(FEED_TOKEN_KEY) || ''; if (v) localStorage.setItem(FEED_TOKEN_KEY, v); else localStorage.removeItem(FEED_TOKEN_KEY); } catch (e) { return ''; }
+  }
+  function feedCfg() {
+    var o = {}; try { o = JSON.parse(localStorage.getItem(FEED_KEY) || '{}') || {}; } catch (e) {}
+    return Object.assign({ slug: 'argorodrigo/polaris-personal', path: 'feed/polaris-feed.json', etag: '', lastPull: '', lastChange: '', lastNote: '', errAt: '', errMsg: '', generatedAt: '', removed: [], held: null }, o);
+  }
+  function putFeedCfg(o) { try { localStorage.setItem(FEED_KEY, JSON.stringify(o)); } catch (e) {} }
+  function feedStatus() {
+    var c = feedCfg(), h = '';
+    if (c.errAt && (!c.lastPull || c.errAt > c.lastPull)) h += '<span class="tag warn">Feed error</span> ' + esc(c.errMsg || 'Something went wrong') + ' (' + esc(fmtAt(c.errAt)) + '). ';
+    h += c.lastPull ? 'Feed: last pulled ' + esc(fmtAt(c.lastPull)) + '.' : 'Feed: not pulled yet.';
+    if (c.lastNote) h += ' ' + esc(c.lastNote);
+    if (c.held) h += ' <span class="tag warn">Held</span> The feed wants to retire ' + c.held.n + ' of your ' + c.held.of + ' feed lines (old ids). Nothing was changed. Tap Apply to retire them and add the new ones in one step; any line you ticked, pinned or edited moves to its new line.';
+    return h;
+  }
+  function paintFeed() { var el = document.getElementById('feed-status'); if (el) el.innerHTML = feedStatus(); }
+  function feedErr(e) {
+    var st = e && e.status, m = String((e && e.message) || '');
+    if (st === 401) return 'GitHub did not accept the token';
+    if (st === 403) return e.limited ? 'GitHub rate limit reached, it will try again' : 'The token cannot read this repo';
+    if (st === 404) return 'Not found: check owner/repo and the file path, and that the token can see the repo';
+    if (st) return 'GitHub said ' + st;
+    if (e && e.notFeed) return 'The file there is not a polaris feed';
+    if (e instanceof TypeError || /failed to fetch|networkerror|load failed|network request/i.test(m)) return 'Could not reach GitHub (offline?)';
+    return (m.split(/(?<=[.!?])\s/)[0].replace(/[.!?]+$/, '') || 'Something went wrong').slice(0, 90);
+  }
+  // id -> updated for every item, to count what a pull changed
+  function itemStamps(st) {
+    var d = {}; (st.topics || []).forEach(function (t) { d['t:' + t.id] = t.updated || ''; ['start', 'decisions', 'ideas', 'conflicts', 'questions', 'sources', 'progress'].forEach(function (c) { (t[c] || []).forEach(function (x) { d[t.id + c + x.id] = x.updated || ''; }); }); });
+    ['waiting', 'vault'].forEach(function (k) { (st[k] || []).forEach(function (x) { d[k + x.id] = x.updated || ''; }); });
+    return d;
+  }
+  function feedPull(manual, allowMass) {
+    var tok = feedToken(); if (feeding) return Promise.resolve();
+    if (!tok) { if (manual) toast('Add a read-only token first'); return Promise.resolve(); }
+    var c = feedCfg(), mm = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(String(c.slug || '').trim()), gen = epoch;
+    function fail(msg) { var o = feedCfg(); o.errAt = C.now(); o.errMsg = msg; putFeedCfg(o); paintFeed(); paintAlerts(); if (manual) toast('Feed: ' + msg, 5000); }
+    if (!mm) { fail('Use owner/repo, like argorodrigo/polaris-personal'); return Promise.resolve(); }
+    if (!navigator.onLine) { fail('You are offline, it will try again'); return Promise.resolve(); }
+    var url = 'https://api.github.com/repos/' + encodeURIComponent(mm[1]) + '/' + encodeURIComponent(mm[2]) + '/contents/' + String(c.path || 'feed/polaris-feed.json').replace(/^\/+/, '').split('/').map(encodeURIComponent).join('/');
+    var headers = { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github.raw+json', 'X-GitHub-Api-Version': '2022-11-28' };
+    if (c.etag) headers['If-None-Match'] = c.etag;
+    feeding = true;
+    return fetch(url, { method: 'GET', headers: headers, cache: 'no-store' }).then(function (r) {
+      if (r.status === 304) return { same: true };
+      if (!r.ok) { var e = new Error('GitHub said ' + r.status); e.status = r.status; e.limited = r.headers.get('x-ratelimit-remaining') === '0'; throw e; }
+      return r.text().then(function (txt) { return { etag: r.headers.get('ETag') || '', txt: txt }; });
+    }).then(function (res) {
+      if (gen !== epoch) return;
+      var o = feedCfg(), now = C.now(), since = o.lastPull || '';
+      if (res.same) { o.lastPull = now; o.errAt = ''; o.errMsg = ''; putFeedCfg(o); paintFeed(); paintAlerts(); if (manual) toast('Feed: nothing new'); return; }
+      var j; try { j = JSON.parse(res.txt); } catch (x) { var e1 = new Error('not json'); e1.notFeed = true; throw e1; }
+      var errs = C.validate(j); if (errs.length || !Array.isArray(j.topics)) { var e2 = new Error(errs[0] || 'not a feed'); e2.notFeed = true; throw e2; }
+      var fm = feedIncoming(j, { allowMass: !!allowMass });
+      if (fm.held) {  // too many retirements in one pull: nothing is applied, he is asked
+        o.lastPull = now; o.errAt = ''; o.errMsg = ''; o.held = { n: fm.held.n, of: fm.held.of, at: now }; o.etag = '';
+        if (j.generated_at) o.generatedAt = String(j.generated_at);
+        putFeedCfg(o); if (route.name === 'settings' && !document.getElementById('scrim') && !/^(input|textarea|select)$/i.test((document.activeElement || {}).tagName || '')) render(); else paintFeed(); paintAlerts(); if (manual) toast('Feed: ' + fm.held.n + ' old lines are due to be retired. Nothing changed. See Settings.', 6000);
+        return;
+      }
+      o.held = null;
+      var m = fm.res, added = m.added, changed = m.changed + m.removed;
+      if (added || changed || m.clashes || m.held || m.marked) save();
+      o.etag = res.etag; o.lastPull = now; o.errAt = ''; o.errMsg = '';
+      if (j.generated_at) o.generatedAt = String(j.generated_at); o.heads = j.source_heads || o.heads || null;
+      if (fm.removedIds.length) { var seen = {}; o.removed = (o.removed || []).concat(fm.removedIds).filter(function (id) { return seen[id] ? false : (seen[id] = 1); }).slice(-5000); }
+      if (added || changed) { o.lastChange = now; o.lastNote = 'Last change: ' + added + ' new, ' + changed + ' updated.'; }
+      putFeedCfg(o);
+      var ae = document.activeElement, typing = ae && /^(input|textarea|select)$/i.test(ae.tagName);
+      if ((added || changed) && !typing && ['capture', 'setup'].indexOf(route.name) < 0 && !document.getElementById('scrim')) render(); else paintFeed();
+      paintAlerts();
+      if (added || changed || m.held || manual) saved(added || changed || m.held ? 'Feed: ' + added + ' new, ' + m.changed + ' updated' + (m.removed ? ', ' + m.removed + ' removed' : '') + (m.held ? '. ' + m.held + ' of your edits sit beside a newer feed line.' : '') : 'Feed: nothing new', 4000);
+    }).catch(function (e) { if (gen === epoch) fail(feedErr(e)); }).then(function () { feeding = false; });
+  }
+  // ---------- send my edits and captures (write-back to a small drop repo) ----------
+  // Every capture, every edit to a feed line and every "Save from Claude" block becomes one JSON file, inbox/<date>/<id>.json,
+  // created (never overwritten) in the drop repo with a write token that lives only on this device, in its own key: never in
+  // the record, so never synced, exported or backed up. A Claude session files the drops into the real records. The records
+  // repo stays read-only to the app. The queue is kept on the device and retried with a growing wait until it lands.
+  var DROP_TOKEN_KEY = 'polaris.drop.token', DROP_KEY = 'polaris.drop', DROP_Q_KEY = 'polaris.drop.q', dropBusy = false, dropTimer = 0;
+  function dropToken(v) {
+    try { if (v === undefined) return localStorage.getItem(DROP_TOKEN_KEY) || ''; if (v) localStorage.setItem(DROP_TOKEN_KEY, v); else localStorage.removeItem(DROP_TOKEN_KEY); } catch (e) { return ''; }
+  }
+  function dropCfg() {
+    var o = {}; try { o = JSON.parse(localStorage.getItem(DROP_KEY) || '{}') || {}; } catch (e) {}
+    return Object.assign({ slug: 'argorodrigo/polaris-drop', sentAt: '', errAt: '', errMsg: '', tries: 0, nextAt: 0, stop: '' }, o);
+  }
+  function putDropCfg(o) { try { localStorage.setItem(DROP_KEY, JSON.stringify(o)); } catch (e) {} }
+  function dropQ() { try { var q = JSON.parse(localStorage.getItem(DROP_Q_KEY) || '[]'); return Array.isArray(q) ? q : []; } catch (e) { return []; } }
+  function putDropQ(q) { try { localStorage.setItem(DROP_Q_KEY, JSON.stringify(q)); return true; } catch (e) { return false; } }
+  function dropAdd(entry) {
+    entry.v = 1; entry.id = C.uid(); entry.at = C.now(); entry.dev = deviceId();
+    var q = dropQ(); q.push(entry);
+    if (!putDropQ(q)) { toast('Could not queue this to send: this device is out of room. Export a backup now.', 6000); return; }
+    paintDrop(); dropKick(false);
+  }
+  function qCaptures(items, source) {
+    items.forEach(function (i) { dropAdd({ type: 'capture', source: source, item_id: i.id, item: { topic: i.topic || '', kind: i.kind || '', said: i.said || '', chat: i.chat || '', words: i.words || '', proposal: i.proposal || '', base: i.base || '' } }); });
+  }
+  function dropErr(e) {
+    var st = e && e.status;
+    if (st === 401) return 'GitHub did not accept the token';
+    if (st === 403) return e.limited ? 'GitHub rate limit reached, it will try again' : 'The token cannot write to this repo';
+    if (st === 404) return 'Not found: check the repo name, and that the token can see it';
+    if (st === 409) return 'GitHub was busy, it will try again';
+    if (st) return 'GitHub said ' + st;
+    if (e && e.plain) return e.message;
+    return 'Could not reach GitHub (offline?)';
+  }
+  function dropSend(e) {
+    var c = dropCfg(), mm = /^([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)$/.exec(String(c.slug || '').trim()), tok = dropToken();
+    if (!mm) { var er = new Error('Use owner/repo, like argorodrigo/polaris-drop'); er.plain = true; er.fatal = true; er.stop = 'repo'; return Promise.reject(er); }
+    if (!navigator.onLine) { var eo = new Error('You are offline, it will try again'); eo.plain = true; return Promise.reject(eo); }
+    var path = ['inbox', String(e.at || C.now()).slice(0, 10), e.id + '.json'].map(encodeURIComponent).join('/');
+    var url = 'https://api.github.com/repos/' + encodeURIComponent(mm[1]) + '/' + encodeURIComponent(mm[2]) + '/contents/' + path;
+    var body = { message: 'polaris capture ' + e.id, content: C.b64(JSON.stringify(e, null, 1) + '\n') };  // create only: no sha, so GitHub refuses to overwrite
+    return fetch(url, { method: 'PUT', cache: 'no-store', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+      if (r.status === 200 || r.status === 201) return;
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        var m = String((j && j.message) || '');
+        if (r.status === 422 && /sha/i.test(m)) return;  // that file is already there: an earlier try landed
+        var x = new Error('GitHub said ' + r.status); x.status = r.status; x.limited = r.headers.get('x-ratelimit-remaining') === '0' || /rate limit/i.test(m);
+        if (r.status === 401 || (r.status === 403 && !x.limited)) { x.fatal = true; x.stop = 'token'; }
+        throw x;
+      });
+    });
+  }
+  function dropRun() {
+    if (dropBusy) return; dropBusy = true;
+    (function next() {
+      var q = dropQ();
+      if (!q.length) { dropBusy = false; var c0 = dropCfg(); c0.errAt = ''; c0.errMsg = ''; c0.tries = 0; c0.nextAt = 0; c0.stop = ''; putDropCfg(c0); paintDrop(); return; }
+      var e = q[0];
+      dropSend(e).then(function () {
+        putDropQ(dropQ().filter(function (x) { return x.id !== e.id; }));
+        var c = dropCfg(); c.sentAt = C.now(); c.errAt = ''; c.errMsg = ''; c.tries = 0; c.nextAt = 0; c.stop = ''; putDropCfg(c); paintDrop(); next();
+      }, function (err) {
+        dropBusy = false; var c = dropCfg(); c.errAt = C.now(); c.errMsg = dropErr(err); c.tries = (c.tries || 0) + 1;
+        if (err && err.fatal) { c.stop = err.stop || 'token'; c.nextAt = 0; } else c.nextAt = Date.now() + Math.min(600000, 5000 * Math.pow(3, c.tries - 1));  // 5 s, 15 s, 45 s ... 10 min
+        putDropCfg(c); paintDrop(); if (!(err && err.fatal)) dropKick(false);
+      });
+    })();
+  }
+  // start sending now (force), or when the wait after a failure is over
+  function dropKick(force) {
+    clearTimeout(dropTimer);
+    var q = dropQ(), c = dropCfg(); if (!q.length || !dropToken()) { paintDrop(); return; }
+    if (c.stop && !force) { paintDrop(); return; }
+    var wait = force ? 0 : Math.max(0, (c.nextAt || 0) - Date.now());
+    if (wait > 0) { dropTimer = setTimeout(function () { dropKick(false); }, Math.min(wait, 2147483000)); paintDrop(); return; }
+    dropRun();
+  }
+  function dropStatus() {
+    var q = dropQ(), c = dropCfg(), tok = dropToken(), h = '';
+    if (q.length) {
+      h += '<span class="tag warn">Waiting to send (' + q.length + ')</span> ';
+      if (!tok) h += 'Add the drop token to send ' + (q.length > 1 ? 'them' : 'it') + '.';
+      else if (c.errAt) h += esc(c.errMsg || 'Something went wrong') + (c.stop ? '. Check it and tap Send now.' : '. It will try again on its own.');
+    } else if (tok && c.sentAt) h += '<span class="tag ok">Sent</span> Last sent ' + esc(fmtAt(c.sentAt)) + '.';
+    else h += 'Nothing to send yet.';
+    return h;
+  }
+  function dropCard() {
+    var dc = dropCfg(), dt = dropToken();
+    return '<div class="card" id="drop-card"><h2>Send my edits and captures to</h2><p class="small dim">Your edits to feed lines and everything you save from Claude go to a small private repo, one file each. A Claude session files them into your real records. Make a fine-grained token for that one repo with Contents set to Read and write. It stays on this device only: it is never synced and never goes into a backup or export. Your records repo stays read-only to polaris.</p>' +
+      '<div class="row"><div style="flex:1;min-width:220px"><label for="dr-repo">Owner / repo</label><input type="text" id="dr-repo" value="' + esc(dc.slug) + '" autocapitalize="off" spellcheck="false"></div></div>' +
+      '<label for="dr-token">Write token ' + (dt ? '(saved on this device)' : '') + '</label><input type="password" id="dr-token" placeholder="' + (dt ? '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022  leave blank to keep' : 'github_pat_\u2026') + '" autocomplete="off">' +
+      '<div class="row" style="margin-top:12px"><button class="btn primary" data-act="drop-save">Save and send now</button><button class="btn" data-act="drop-send">Send now</button>' + (dt ? '<button class="btn danger" data-act="drop-forget">Forget token</button>' : '') + '</div>' +
+      '<p class="small dim" id="drop-status" style="margin-top:10px">' + dropStatus() + '</p></div>';
+  }
+  function paintDrop() { var el = document.getElementById('drop-status'); if (el) el.innerHTML = dropStatus(); paintAlerts(); }
+
+  // ---------- Home chips: stale feed, feed error, drops waiting ----------
+  function feedAge() {
+    var c = feedCfg(); if (!feedToken()) return null;
+    if (c.errAt && (!c.lastPull || c.errAt > c.lastPull)) return { err: true };
+    var ms = c.generatedAt ? Date.now() - Date.parse(c.generatedAt) : NaN;
+    if (ms === ms && ms > 3 * 3600000) { var h = Math.floor(ms / 3600000); return { text: 'Feed ' + (h >= 48 ? Math.floor(h / 24) + 'd' : h + 'h') + ' old' }; }
+    return null;
+  }
+  function chipsHtml() {
+    var h = '', fa = feedAge(), n = dropQ().length;
+    if (feedCfg().held && feedToken()) h += '<a class="chip stale" id="chip-hold" href="#settings" role="status">Feed: ' + feedCfg().held.n + ' removals waiting for you</a>';
+    if (fa) h += '<a class="chip stale" id="chip-feed" href="#settings" role="status">' + (fa.err ? 'Feed error' : esc(fa.text)) + '</a>';
+    if (n) h += '<a class="chip" id="chip-drop" href="#settings" role="status">Waiting to send (' + n + ')</a>';
+    return h;
+  }
+  function alertsHtml() {
+    var h = '';
+    if (Store.noIdb) h += '<div class="card warnbox" id="storage-warn" role="alert"><h3 style="margin:0 0 4px"><span class="tag warn">Storage limited</span> This browser is not letting polaris use its main storage</h3><p class="small dim" style="margin:0">polaris is saving into a small 5 MB space instead, and your record may not fit once the feed is in. Nothing is lost yet. Open polaris from its Home Screen icon (Share, then Add to Home Screen), leave Private Browsing, or update iOS, then reopen it. Until then, export a backup now and then.</p></div>';
+    if (needsUpdate()) h += '<div class="card warnbox" id="upd-notice"><span class="tag">Update needed</span> <span class="small">' + esc(UPD_TEXT) + '</span></div>';
+    return h + '<div class="chips" id="home-chips">' + chipsHtml() + '</div>';
+  }
+  function paintAlerts() { var el = document.getElementById('home-alerts'); if (el) el.innerHTML = alertsHtml(); }
+
   // ---------- events ----------
   var ACT = {
-    close: function () { closeModal(); pending = null; },
+    'edit-take-feed': function (v) {
+      var L = findAny(v); if (!L || !L.x.edit || !L.x.edit.feedNew) return;
+      var fn = L.x.edit.feedNew; EF.forEach(function (k) { if (k in fn) L.x[k] = fn[k]; else delete L.x[k]; });
+      delete L.x.edit; touch(L.x); save(); render(); saved('Using the feed\'s version');
+    },
+    'edit-drop-removed': function (v) {
+      var L = findAny(v); if (!L) return;
+      confirmBox('Remove this line?', 'The feed removed it. Your edit was already sent to your drop repo.', 'Remove it', function () { var i = L.arr.indexOf(L.x); if (i >= 0) L.arr.splice(i, 1); save(); render(); });
+    },
+    'drop-save': function () {
+      var c = dropCfg(), slug = document.getElementById('dr-repo').value.trim() || 'argorodrigo/polaris-drop';
+      c.slug = slug; c.stop = ''; c.nextAt = 0; c.tries = 0; putDropCfg(c);
+      var t = document.getElementById('dr-token').value.trim(); if (t) dropToken(t);
+      render(); toast(dropToken() ? 'Saved. Sending what is waiting.' : 'Saved. Add the token to send.'); dropKick(true);
+    },
+    'drop-send': function () { var c = dropCfg(); c.stop = ''; c.nextAt = 0; c.tries = 0; putDropCfg(c); if (!dropToken()) toast('Add the write token first'); else if (!dropQ().length) toast('Nothing waiting to send'); dropKick(true); },
+    'drop-forget': function () { confirmBox('Forget the drop token?', 'It is removed from this device. What is waiting to send stays queued here. Your record is untouched.', 'Forget it', function () { dropToken(null); render(); toast('Drop token removed from this device'); }); },
+    close: function () { closeModal(); pending = null; nextSup(); },
     'confirm-yes': function () { var p = pending; closeModal(); pending = null; if (p) p(); },
-    'form-save': function () { if (pending && pending() !== false) { closeModal(); pending = null; save(); render(); } },
+    'form-save': function () { if (pending && pending() !== false) { closeModal(); pending = null; save(); render(); nextSup(); } },
     'load-example': function () {
       if (S.topics.length) confirmBox('Add example topics?', 'This adds three made-up topics (Garden, Trip to Lisbon, Work) next to yours. You can archive them later.', 'Add them', function () { exampleData(); save(); go('home'); });
-      else { exampleData(); S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); save(); go('home'); toast('Example loaded. Look around.'); }
+      else { exampleData(); S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); save(); go('home'); saved('Example loaded. Look around.'); }
     },
     'copy-handoff': function () { copy(handoffPrompt()); },
     'copy-harvest': function () { copy(harvestPrompt()); },
@@ -1400,18 +2168,17 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       function done(txt) {
         var r = C.parseHandoff(txt || '', { chat: 'Claude' });
         if (!r.items.length) { ui.capture = { text: txt || '', chat: '', result: null }; toast('No POLARIS box on your clipboard. Copy Claude\'s whole reply, then tap again.', 5000); go('capture'); return; }
-        var had = {}; S.topics.forEach(function (t) { had[t.id] = 1; });
-        r.items.forEach(function (i) { S.inbox.push(i); }); var n = applyAll(r.items), left = r.items.length - n;
+                qCaptures(r.items, 'save-from-claude'); r.items.forEach(function (i) { S.inbox.push(i); }); var n = applyAll(r.items, { ask: true }), hn = ui.heldNew.n, hnames = ui.heldNew.names, left = r.items.filter(function (i) { return i.status === 'proposed'; }).length;
         if (!Store.ok) { toast('Not saved: this device is out of room. Export a backup in Settings.', 6000); render(); return; }
-        var names = {}, fresh = [];
-        r.items.forEach(function (i) { if (i.status === 'applied' && i.topic) { var t = topicByName(i.topic); if (t) { names[t.name] = 1; if (!had[t.id] && fresh.indexOf(t.name) < 0) fresh.push(t.name); } } });
+        var names = {};
+        r.items.forEach(function (i) { if (i.status === 'applied' && i.topic) { var t = topicByName(i.topic); if (t) names[t.name] = 1; } });
         var where = Object.keys(names);
         var msg = n ? 'Filed ' + n + ' under ' + (where.length ? where.slice(0, 3).join(', ') + (where.length > 3 ? ' +' + (where.length - 3) : '') : 'your record') : 'Nothing filed yet';
-        if (fresh.length) msg += '. New topic: ' + fresh.slice(0, 2).join(', ');
+        if (hn) msg += '. ' + hn + ' held for ' + (hnames.length === 1 ? 'a new topic, ' : 'new topics, ') + hnames.slice(0, 3).join(', ') + (hnames.length > 3 ? ' +' + (hnames.length - 3) : '') + ': tap Make this topic in your Inbox';
         if (left) msg += '. ' + left + ' waiting in your Inbox';
         if (r.errors.length) msg += '. ' + r.errors.length + ' line' + (r.errors.length === 1 ? '' : 's') + ' needed a guess, check the Log';
         if (r.errors.length) S.log.push(newItem({ type: 'ledger', text: 'Save from Claude: ' + r.errors.join(' '), fix: '', said: C.today(), status: 'open' }));
-        save(); toast(msg + '.', 6000); render();
+        save(); if (Store.ok) toast(msg + '.', 6000); render();
       }
       if (navigator.clipboard && navigator.clipboard.readText && window.isSecureContext) navigator.clipboard.readText().then(done, function () { go('capture'); toast('Paste the reply here'); });
       else { go('capture'); toast('Paste the reply here'); }
@@ -1422,7 +2189,7 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
         txt = String(txt || '').replace(/^\s*POLARIS STATE v1\s*/, '');
         var j; try { j = JSON.parse(txt); } catch (e) { toast('Nothing to bring over. On the other device, tap Copy my polaris first.', 5000); return; }
         var errs = C.validate(j); if (errs.length) { toast(errs[0], 5000); return; }
-        var m = C.merge(S, j, ''); S = m.state; save(); render(); toast('Brought over and merged' + (m.clashes ? '. ' + m.clashes + ' clashes held in Inbox.' : ''), 4000);
+        var m = C.merge(S, j, ''); S = m.state; save(); render(); saved('Brought over and merged' + (m.clashes ? '. ' + m.clashes + ' clashes held in Inbox.' : ''), 4000);
       }
       if (navigator.clipboard && navigator.clipboard.readText && window.isSecureContext) navigator.clipboard.readText().then(take, function () { toast('Allow paste, then tap again'); });
       else toast('Paste is blocked in this browser. Use Export backup and Import backup instead.', 5000);
@@ -1433,9 +2200,12 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     'pair-cancel': function () { ui.pairJoin = false; render(); },
     'pair-join': function () { pairJoin(document.getElementById('pair-in').value); },
     'pair-now': function () { pairSync(false).catch(function () {}); },
-    'pair-show': function () { ui.pairShow = !ui.pairShow; render(); },
+    'pair-show': function () { ui.pairShow = !ui.pairShow; if (ui.pairShow) ui.recCheck = false; render(); },
     'pair-copy': function () { copy(pairStore()); },
     'pair-share': function () { var c = pairStore(); if (navigator.share) navigator.share({ title: 'polaris sync code', text: c }).catch(function () {}); else copy(c); },
+    'rec-open': function () { ui.recCheck = true; ui.pairShow = false; render(); var t = document.getElementById('rec-in'); if (t) t.focus(); },
+    'rec-cancel': function () { ui.recCheck = false; render(); },
+    'rec-check': function () { checkRecovery(); },
     'pair-off': function () { confirmBox('Turn off sync on this device?', 'Everything stays on this device. Your other devices keep syncing with each other.', 'Turn off', pairOff); },
     'harvest-hide': function () { S.settings.harvestHidden = true; save(); render(); },
     'copy-catchup': function () { copy(catchupPrompt()); },
@@ -1444,40 +2214,42 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     'topic-rename': function () { var t = topicById(route.arg); if (t.locked) return toast('This topic is locked'); modal('<h2>Rename topic</h2><input type="text" id="nt" value="' + esc(t.name) + '"><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-act="close">Cancel</button><button class="btn primary" data-act="form-save">Save</button></div>'); pending = function () { var n = document.getElementById('nt').value.trim(); if (!n) return false; t.name = n; touch(t); return true; }; },
     'topic-md': function () { copy(C.topicMarkdown(topicById(route.arg))); },
     tab: function (v) { ui.topicTab = v; ui.tabPicked = true; render(); },
-    'step-toggle': function (v) { var t = topicById(route.arg), h = findLine(t, v); if (!h) return; h.x.status = h.x.status === 'done' ? 'next' : 'done'; if (h.x.status === 'done') h.x.doneOn = C.today(); touch(h.x); touch(t); save(); render(); },
-    'apply-all': function () { var n = applyAll(S.inbox.filter(function (i) { return i.status === ui.inboxFilter; })); render(); toast(n + ' applied'); },
+    'step-toggle': function (v) { var t = topicById(route.arg), h = findLine(t, v); if (!h) return; tracked(h.x, h.list, t, function () { h.x.status = h.x.status === 'done' ? 'next' : 'done'; if (h.x.status === 'done') h.x.doneOn = C.today(); touch(h.x); }); touch(t); save(); render(); },
+    'apply-all': function () { var n = applyAll(S.inbox.filter(function (i) { return i.status === ui.inboxFilter; }), { ask: true }), h = ui.heldNew.n; render(); saved(n + ' applied' + (h ? '. ' + h + ' held for new topics: tap Make this topic' : '')); },
     'add-line': function (v) { var t = topicById(route.arg); form('Add to ' + t.name, v, v === 'questions' ? { status: 'open' } : null, function (o) { var x = newItem(o); if (v === 'questions') x.status = 'open'; if (v === 'conflicts') x.status = 'open'; if (v === 'decisions' && x.who === 'assistant') S.log.push(newItem({ type: 'call', text: x.text, fix: '', said: x.said, status: 'open' })); t[v].push(x); touch(t); if (t.status === 'not started') t.status = 'partly'; }); },
-    'edit-line': function (v) { var t = topicById(route.arg), h = findLine(t, v); if (!h || h.x.locked) return; form('Edit', h.list, h.x, function (o) { Object.assign(h.x, o); touch(h.x); touch(t); }); },
-    supersede: function (v) { var t = topicById(route.arg), h = findLine(t, v); h.x.superseded = true; touch(h.x); touch(t); save(); render(); toast('Marked superseded. It stays in the record.'); },
-    'lock-line': function (v) { var t = topicById(route.arg), h = findLine(t, v); h.x.locked = !h.x.locked; touch(h.x); save(); render(); },
-    'archive-line': function (v) { var t = topicById(route.arg), h = findLine(t, v); confirmBox('Archive this line?', 'It leaves the record view but stays in your data and exports. Nothing is deleted.', 'Archive', function () { h.x.archived = true; touch(h.x); touch(t); save(); render(); }); },
-    answer: function (v) { var t = topicById(route.arg), h = findLine(t, v); modal('<h2>Answer</h2><p class="dim">' + esc(h.x.text) + '</p><textarea id="ans"></textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-act="close">Cancel</button><button class="btn primary" data-act="form-save">Save</button></div>'); pending = function () { var a = document.getElementById('ans').value.trim(); if (!a) return false; h.x.answer = a; h.x.status = 'answered'; h.x.answered = C.today(); touch(h.x); return true; }; },
-    settle: function (v) { var t = topicById(route.arg), h = findLine(t, v); modal('<h2>Settle conflict</h2><p class="small dim">Pick which version stands. The record keeps both.</p><label class="check"><input type="radio" name="sv" value="first" checked><span>' + esc(h.x.text) + '</span></label><label class="check"><input type="radio" name="sv" value="other"><span>' + esc(h.x.other || '(the other version)') + '</span></label><label class="check"><input type="radio" name="sv" value="superseded"><span>Superseded: both are out of date</span></label><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-act="close">Cancel</button><button class="btn primary" data-act="form-save">Settle</button></div>'); pending = function () { var c = document.querySelector('input[name=sv]:checked').value; h.x.status = 'settled'; h.x.resolution = c; h.x.answer = c === 'first' ? 'Stands: ' + h.x.text : c === 'other' ? 'Stands: ' + h.x.other : 'Both superseded'; touch(h.x); return true; }; },
+    'edit-line': function (v) { var t = topicById(route.arg), h = findLine(t, v); if (!h || h.x.locked) return; form('Edit', h.list, h.x, function (o) { tracked(h.x, h.list, t, function () { Object.assign(h.x, o); touch(h.x); }); touch(t); }); },
+    supersede: function (v) { var t = topicById(route.arg), h = findLine(t, v); tracked(h.x, h.list, t, function () { h.x.superseded = true; touch(h.x); }); touch(t); save(); render(); saved('Marked superseded. It stays in the record.'); },
+    'lock-line': function (v) { var t = topicById(route.arg), h = findLine(t, v); tracked(h.x, h.list, t, function () { h.x.locked = !h.x.locked; touch(h.x); }); save(); render(); },
+    'archive-line': function (v) { var t = topicById(route.arg), h = findLine(t, v); confirmBox('Archive this line?', 'It leaves the record view but stays in your data and exports. Nothing is deleted.', 'Archive', function () { tracked(h.x, h.list, t, function () { h.x.archived = true; touch(h.x); }); touch(t); save(); render(); }); },
+    answer: function (v) { var t = topicById(route.arg), h = findLine(t, v); modal('<h2>Answer</h2><p class="dim">' + esc(h.x.text) + '</p><textarea id="ans"></textarea><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-act="close">Cancel</button><button class="btn primary" data-act="form-save">Save</button></div>'); pending = function () { var a = document.getElementById('ans').value.trim(); if (!a) return false; tracked(h.x, h.list, t, function () { h.x.answer = a; h.x.status = 'answered'; h.x.answered = C.today(); touch(h.x); }); return true; }; },
+    settle: function (v) { var t = topicById(route.arg), h = findLine(t, v); modal('<h2>Settle conflict</h2><p class="small dim">Pick which version stands. The record keeps both.</p><label class="check"><input type="radio" name="sv" value="first" checked><span>' + esc(h.x.text) + '</span></label><label class="check"><input type="radio" name="sv" value="other"><span>' + esc(h.x.other || '(the other version)') + '</span></label><label class="check"><input type="radio" name="sv" value="superseded"><span>Superseded: both are out of date</span></label><div class="row" style="justify-content:flex-end;margin-top:12px"><button class="btn ghost" data-act="close">Cancel</button><button class="btn primary" data-act="form-save">Settle</button></div>'); pending = function () { var c = document.querySelector('input[name=sv]:checked').value; tracked(h.x, h.list, t, function () { h.x.status = 'settled'; h.x.resolution = c; h.x.answer = c === 'first' ? 'Stands: ' + h.x.text : c === 'other' ? 'Stands: ' + h.x.other : 'Both superseded'; touch(h.x); }); return true; }; },
     'topic-status': null,
     parse: function () { var t = document.getElementById('cap-text').value, ch = document.getElementById('cap-chat').value.trim(); ui.capture = { text: t, chat: ch, result: C.parseHandoff(t, { chat: ch }) }; render(); },
-    'cap-add': function () { var r = ui.capture.result; r.items.forEach(function (i) { S.inbox.push(i); }); save(); ui.capture = null; ui.inboxFilter = 'proposed'; toast(r.items.length + ' added to your Inbox'); go('inbox'); },
-    'inbox-manual': function () { form('New Inbox item', 'inbox', { kind: 'fact' }, function (o) { S.inbox.push(newItem(Object.assign(o, { status: 'proposed' }))); }); },
+    'cap-add': function () { var r = ui.capture.result; qCaptures(r.items, 'capture'); r.items.forEach(function (i) { S.inbox.push(i); }); save(); if (!Store.ok) { render(); return; } ui.capture = null; ui.inboxFilter = 'proposed'; toast(r.items.length + ' added to your Inbox'); go('inbox'); },
+    'inbox-manual': function () { form('New Inbox item', 'inbox', { kind: 'fact' }, function (o) { var ni = newItem(Object.assign(o, { status: 'proposed' })); S.inbox.push(ni); qCaptures([ni], 'manual'); }); },
     'inbox-filter': function (v) { ui.inboxFilter = v; render(); },
-    apply: function (v) { var i = S.inbox.filter(function (x) { return x.id === v; })[0], sel = document.querySelector('select[data-v="' + v + '"]'); var r = applyInbox(i, sel ? sel.value : ''); if (r === true) { save(); render(); toast('Applied'); } else if (r === 'asked') { shell(); } },
+    apply: function (v) { var i = S.inbox.filter(function (x) { return x.id === v; })[0], sel = document.querySelector('select[data-v="' + v + '"]'); var r = applyInbox(i, sel ? sel.value : ''); if (r === true) { save(); render(); saved('Applied'); } else if (r === 'asked') { shell(); } else if (r === 'held') { save(); render(); toast('Held. Topic ' + i.topic + ' does not exist yet. Tap Make this topic, or pick another.', 5000); } },
+    'make-topic': function (v) { var i = S.inbox.filter(function (x) { return x.id === v; })[0]; if (!i || !needsNewTopic(i)) return; var r = applyInbox(i, '', { make: true }); save(); render(); if (r === 'asked') shell(); else saved('Made topic ' + i.topic + ' and applied'); },
     hold: function (v) { var i = S.inbox.filter(function (x) { return x.id === v; })[0]; i.status = 'held'; touch(i); save(); render(); },
-    reject: function (v) { var i = S.inbox.filter(function (x) { return x.id === v; })[0]; i.status = 'rejected'; touch(i); save(); render(); toast('Rejected. Kept under Rejected.'); },
+    reject: function (v) { var i = S.inbox.filter(function (x) { return x.id === v; })[0]; i.status = 'rejected'; touch(i); save(); render(); saved('Rejected. Kept under Rejected.'); },
     'add-wait': function () { form('Waiting on you', 'waiting', null, function (o) { S.waiting.push(newItem(o)); }); },
-    'archive-wait': function (v) { var w = S.waiting.filter(function (x) { return x.id === v; })[0]; confirmBox('Archive this card?', 'It is kept in your data and exports.', 'Archive', function () { w.archived = true; touch(w); save(); render(); }); },
+    'archive-wait': function (v) { var w = S.waiting.filter(function (x) { return x.id === v; })[0]; confirmBox('Archive this card?', 'It is kept in your data and exports.', 'Archive', function () { tracked(w, 'waiting', w.topic ? topicById(w.topic) : null, function () { w.archived = true; touch(w); }); save(); render(); }); },
     'add-asset': function () { form('Add to the Vault', 'vault', null, function (o) { o.status = 'unreviewed'; S.vault.push(newItem(o)); }); },
-    'asset-status': function (v) { var a = S.vault.filter(function (x) { return x.id === v; })[0]; a.status = a.status === 'approved' ? 'unreviewed' : 'approved'; touch(a); save(); render(); },
-    'archive-asset': function (v) { var a = S.vault.filter(function (x) { return x.id === v; })[0]; confirmBox('Archive this entry?', 'It is kept in your data and exports.', 'Archive', function () { a.archived = true; touch(a); save(); render(); }); },
+    'asset-status': function (v) { var a = S.vault.filter(function (x) { return x.id === v; })[0]; tracked(a, 'vault', a.topic ? topicById(a.topic) : null, function () { a.status = a.status === 'approved' ? 'unreviewed' : 'approved'; touch(a); }); save(); render(); },
+    'archive-asset': function (v) { var a = S.vault.filter(function (x) { return x.id === v; })[0]; confirmBox('Archive this entry?', 'It is kept in your data and exports.', 'Archive', function () { tracked(a, 'vault', a.topic ? topicById(a.topic) : null, function () { a.archived = true; touch(a); }); save(); render(); }); },
     'vault-filter': function (v) { ui.vaultFilter = v; render(); },
     'add-log': function () { form('Add to the Log', 'log', null, function (o) { o.status = 'open'; S.log.push(newItem(o)); }); },
-    'log-done': function (v) { var l = S.log.filter(function (x) { return x.id === v; })[0]; l.status = l.status === 'done' ? 'open' : 'done'; touch(l); save(); render(); },
+    'log-done': function (v) { var l = S.log.filter(function (x) { return x.id === v; })[0]; tracked(l, 'log', null, function () { l.status = l.status === 'done' ? 'open' : 'done'; touch(l); }); save(); render(); },
     'log-filter': function (v) { ui.logFilter = v; render(); },
-    'review-done': function () { S.reviews.push({ id: C.uid(), at: C.now(), note: document.getElementById('rv-note').value.trim(), updated: C.now() }); save(); toast('Review logged'); go('home'); },
+    'review-done': function () { S.reviews.push({ id: C.uid(), at: C.now(), note: document.getElementById('rv-note').value.trim(), updated: C.now() }); save(); if (!Store.ok) return; toast('Review logged'); go('home'); },
+    'recap-done': function () { S.reviews.push({ id: C.uid(), at: C.now(), note: '', updated: C.now() }); save(); render(); saved('Marked reviewed'); },
     'copy-jump': function () { copy(jumpGeneral() ? generalPrompt() : jumpstartPrompt()); },
     'js-where': function (v) { var el = document.getElementById('js-text'); if (el) ui.jsText = el.value; ui.jsWhere = v; render(); },
     'js-save': function () {
       var txt = document.getElementById('js-text').value, r = C.parseHandoff(txt, { chat: 'jumpstart', topic: jumpTopic() });
       if (!r.items.length) { ui.jsText = txt; toast('No POLARIS block found. Copy the whole reply, including the line POLARIS v1.', 5000); return; }
-      r.items.forEach(function (i) { if (!i.topic) i.topic = jumpTopic() || 'General'; S.inbox.push(i); });
-      applyAll(r.items); S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); ui.jsText = ''; save(); ui.setupStep = 2; render(); window.scrollTo(0, 0);
+      r.items.forEach(function (i) { if (!i.topic) i.topic = jumpTopic() || 'General'; S.inbox.push(i); }); qCaptures(r.items, 'jumpstart');
+      applyAll(r.items, { make: true }); S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); save(); if (!Store.ok) { ui.jsText = txt; render(); return; } ui.jsText = ''; ui.setupStep = 2; render(); window.scrollTo(0, 0);
     },
     'setup-later': function () { ui.setupStep = 0; go('home'); },
     'setup-finish': function (v, el) { S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); ui.setupStep = 0; save(); go(el.getAttribute('href').slice(1)); },
@@ -1489,21 +2261,34 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
       if (s === 2) { S.settings.dataMode = (document.querySelector('input[name=dm]:checked') || {}).value || 'device'; }
       if (s === 3) { [].forEach.call(document.querySelectorAll('[data-rule]'), function (c) { S.settings.rules.forEach(function (r) { if (r.id === c.getAttribute('data-rule')) r.on = c.checked; }); }); }
       save();
-      if (s >= 4) { S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); save(); ui.setupStep = 0; go(S.settings.dataMode === 'github' && !Store.token() ? 'settings' : 'home'); toast(S.settings.dataMode === 'github' ? 'Add your repo and token to finish' : 'You are set'); return; }
+      if (s >= 4) { S.settings.setupDone = true; if (!S.settings.setupAt) S.settings.setupAt = C.now(); save(); ui.setupStep = 0; go(S.settings.dataMode === 'github' && !Store.token() ? 'settings' : 'home'); saved(S.settings.dataMode === 'github' ? 'Add your repo and token to finish' : 'You are set'); return; }
       ui.setupStep = s + 1; render(); window.scrollTo(0, 0);
     },
+    look: function (v) { if (!(lookList() || {})[v]) return; try { localStorage.setItem(LOOK_KEY, v); } catch (e) {} applyLook(v); render(); },
     mode: function (v) { S.settings.dataMode = v; save(); render(); },
     'gh-save-sync': function () {
       var g = S.settings.gh; g.owner = document.getElementById('gh-owner').value.trim(); g.repo = document.getElementById('gh-repo').value.trim(); g.branch = document.getElementById('gh-branch').value.trim() || 'main'; g.path = document.getElementById('gh-path').value.trim() || 'polaris.json';
       var t = document.getElementById('gh-token').value.trim(); if (t) Store.token(t); save(); sync();
     },
     'gh-forget': function () { confirmBox('Forget the token?', 'It is removed from this device. Your repo and your record are untouched.', 'Forget it', function () { Store.token(null); render(); toast('Token removed from this device'); }); },
+    'feed-save': function () {
+      var c = feedCfg(), slug = document.getElementById('fd-repo').value.trim() || 'argorodrigo/polaris-personal', path = document.getElementById('fd-path').value.trim() || 'feed/polaris-feed.json';
+      if (slug !== c.slug || path !== c.path) c.etag = '';  // a different file: ask for it fresh
+      c.slug = slug; c.path = path; putFeedCfg(c);
+      var t = document.getElementById('fd-token').value.trim(); if (t) { feedToken(t); c = feedCfg(); c.etag = ''; putFeedCfg(c); }
+      if (!feedToken()) return toast('Paste the read-only token first');
+      render(); toast('Token saved on this device. Pulling the feed...', 3000);  // redraw so the card shows "saved on this device"
+      feedPull(true);
+    },
+    'feed-pull': function () { feedPull(true); },
+    'feed-apply': function () { var c = feedCfg(); if (!c.held) return; confirmBox('Retire ' + c.held.n + ' old feed lines?', 'The feed replaced them with new lines under new ids. Lines you added by hand are never removed, and what you ticked, pinned or edited moves to the new line. This runs in one step.', 'Apply', function () { var o = feedCfg(); o.etag = ''; putFeedCfg(o); feedPull(true, true); }); },
+    'feed-forget': function () { confirmBox('Forget the feed token?', 'It is removed from this device. Your repo and your record are untouched.', 'Forget it', function () { feedToken(null); var c = feedCfg(); c.etag = ''; putFeedCfg(c); render(); toast('Feed token removed from this device'); }); },
     'export-json': function () { S.meta.lastBackup = C.now(); save(); download('polaris-backup-' + new Date().toISOString().slice(0, 10) + '.json', [JSON.stringify(S, null, 2)], 'application/json'); },
     'export-md': function () { S.meta.lastBackup = C.now(); save(); download('polaris-' + new Date().toISOString().slice(0, 10) + '.zip', C.zip(C.bundle(S)), 'application/zip'); },
-    'save-name': function () { S.profile.name = document.getElementById('st-name').value.trim().slice(0, 40); save(); render(); toast('Saved'); },
+    'save-name': function () { S.profile.name = document.getElementById('st-name').value.trim().slice(0, 40); save(); render(); saved('Saved'); },
     rule: function (v, el) { S.settings.rules.forEach(function (r) { if (r.id === v) r.on = el.checked; }); save(); },
     'art-clear': function () { S.settings.planetArt = ''; S.settings.residentArt = ''; save(); render(); },
-    reset: function () { confirmBox('Erase everything on this device?', 'This removes your whole polaris from this browser, including the GitHub token. Export a backup first if you might want it. Your GitHub repo is not touched.', 'Erase', function () { confirmBox('Last check', 'There is no undo.', 'Yes, erase it', function () { try { localStorage.removeItem(KEY); } catch (e) {} Store.token(null); S = C.emptyState(); save(); go('home'); }, true); }, true); }
+    reset: function () { confirmBox('Erase everything on this device?', 'This removes your whole polaris from this browser, including the GitHub tokens and the sync code. Export a backup first if you might want it. Your GitHub repo and your other synced devices are not touched.', 'Erase', function () { confirmBox('Last check', 'There is no undo.', 'Yes, erase it', function () { eraseDevice(); go('home'); }, true); }, true); }
   };
   function onClick(e) {
     var el = e.target.closest('[data-act]'); if (!el) { if (e.target.id === 'scrim') ACT.close(); return; }
@@ -1512,17 +2297,17 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   }
   function onChange(e) {
     var el = e.target, a = el.getAttribute('data-act');
-    if (a === 'topic-status') { var t = topicById(route.arg); t.status = el.value; touch(t); save(); toast('Status: ' + el.value); }
-    if (a === 'toggle-wait') { var w = S.waiting.filter(function (x) { return x.id === el.getAttribute('data-v'); })[0]; w.done = el.checked; w.doneOn = el.checked ? C.today() : ''; touch(w); save(); render(); }
+    if (a === 'topic-status') { var t = topicById(route.arg); t.status = el.value; touch(t); save(); saved('Status: ' + el.value); }
+    if (a === 'toggle-wait') { var w = S.waiting.filter(function (x) { return x.id === el.getAttribute('data-v'); })[0]; tracked(w, 'waiting', w.topic ? topicById(w.topic) : null, function () { w.done = el.checked; w.doneOn = el.checked ? C.today() : ''; touch(w); }); save(); render(); }
     if (a === 'rule') ACT.rule(el.getAttribute('data-v'), el);
     if (el.id === 'imp' && el.files[0]) readFile(el.files[0], 'text', function (txt) {
       var j; try { j = JSON.parse(txt); } catch (x) { return toast('That file is not JSON'); }
       var errs = C.validate(j); if (errs.length) return toast(errs[0]);
-      var m = C.merge(S, j, ''); S = m.state; save(); render(); toast('Imported and merged' + (m.clashes ? '. ' + m.clashes + ' clashes held in Inbox.' : ''));
+      var m = mergeIncoming(j, ''); save(); render(); saved('Imported and merged' + (m.clashes ? '. ' + m.clashes + ' clashes held in Inbox.' : ''));
     });
     if ((el.id === 'art-planet' || el.id === 'art-res') && el.files[0]) {
       if (el.files[0].size > 1048576) return toast('Pick an image under 1 MB');
-      readFile(el.files[0], 'url', function (u) { if (!/^data:image\//.test(u)) return toast('That is not an image'); S.settings[el.id === 'art-planet' ? 'planetArt' : 'residentArt'] = u; save(); render(); toast('Art saved on this device'); });
+      readFile(el.files[0], 'url', function (u) { if (!/^data:image\//.test(u)) return toast('That is not an image'); S.settings[el.id === 'art-planet' ? 'planetArt' : 'residentArt'] = u; save(); render(); saved('Art saved on this device'); });
     }
   }
   function readFile(f, as, cb) { var r = new FileReader(); r.onload = function () { cb(r.result); }; if (as === 'url') r.readAsDataURL(f); else r.readAsText(f); }
@@ -1531,11 +2316,13 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   function go(n) { if (location.hash === '#' + n) render(); else location.hash = n; }
   function parseRoute() { var h = (location.hash || '#home').slice(1).split('/'); route = { name: V[h[0]] ? h[0] : 'home', arg: decodeURIComponent(h[1] || '') }; }
   function render() {
+    if (Store.unreadable) return;  // the unreadable screen stays until Try again works
     parseRoute(); if (route.name !== 'topic') ui.topicTab = ui.topicTab || 'start';
     $app.innerHTML = V[route.name]();
     document.body.classList.toggle('bare', route.name === 'setup' && !(ui.setupStep || 0));
     document.body.classList.toggle('focus', route.name === 'setup' && (ui.setupStep || 0) > 0);
     shell();
+    if (route.name === 'settings') Store.estimate().then(function () { var q = document.getElementById('quota-line'); if (q && route.name === 'settings') { q.textContent = quotaText(Math.round(Store.size() / 1024)); var i = q.nextElementSibling && q.nextElementSibling.querySelector('i'); if (i && Store.quota) i.style.width = Math.min(100, Math.max(Store.size() ? 1 : 0, Math.round(Store.size() / Store.quota * 100))) + '%'; } });
     document.title = (route.name === 'home' ? '' : route.name[0].toUpperCase() + route.name.slice(1) + ' · ') + 'polaris by Gugui';
   }
   var lastRoute = '';
@@ -1543,11 +2330,12 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ACT.close(); });
 
   // ---------- starfield ----------
+  var starsOn = false;
   function stars() {
-    var c = document.getElementById('stars'); if (!c || !c.getContext) return;
+    var c = document.getElementById('stars'); if (starsOn || !c || !c.getContext) return; starsOn = true;
     var x = c.getContext('2d'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, pts = [], dpr = Math.min(2, window.devicePixelRatio || 1);
     function size() { c.width = innerWidth * dpr; c.height = innerHeight * dpr; pts = []; var n = Math.round(innerWidth * innerHeight / 5200); for (var i = 0; i < n; i++) pts.push([Math.random() * c.width, Math.random() * c.height, Math.random() * 1.2 + .2, Math.random() * 6.28, Math.random() * .8 + .2]); draw(0); }
-    function draw(t) { x.clearRect(0, 0, c.width, c.height); pts.forEach(function (p) { var a = still ? p[4] : p[4] * (.55 + .45 * Math.sin(t / 1400 + p[3])); x.fillStyle = 'rgba(225,215,255,' + a.toFixed(3) + ')'; x.beginPath(); x.arc(p[0], p[1], p[2] * dpr, 0, 6.283); x.fill(); }); }
+    function draw(t) { x.clearRect(0, 0, c.width, c.height); pts.forEach(function (p) { var a = still ? p[4] : p[4] * (.55 + .45 * Math.sin(t / 1400 + p[3])); x.fillStyle = 'rgba(' + (window.__starRGB || '225,215,255') + ',' + a.toFixed(3) + ')'; x.beginPath(); x.arc(p[0], p[1], p[2] * dpr, 0, 6.283); x.fill(); }); }
     size(); window.addEventListener('resize', size);
     if (!still) { var last = 0; (function loop(t) { if (t - last > 120 && !document.hidden) { draw(t); last = t; } requestAnimationFrame(loop); })(0); }
   }
@@ -1563,10 +2351,34 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
   // ---------- boot ----------
   document.addEventListener('DOMContentLoaded', function () {
     $app = document.getElementById('app');
-    S = Store.load();
+    Store.init().then(function () {
+      S = Store.load();
+      if (Store.unreadable) { S = C.emptyState(); unreadable(); return; }  // saved data is there but unreadable: not a first launch
+      start();
+    });
+  });
+  // The saved record exists but could not be read. Show that plainly, offer the raw copy, never write over it.
+  function unreadable() {
+    $app.innerHTML = '<div class="wrap" style="max-width:640px"><div class="card" id="unreadable"><h2 style="margin-top:0">polaris could not read your saved data on this device</h2><p class="dim">Your data has not been changed or replaced. Export the raw copy to keep it safe, then try again. If it keeps happening, close other polaris tabs and reopen polaris.</p><div class="row"><button class="btn primary" id="raw-export">Export raw</button><button class="btn" id="raw-retry">Try again</button></div></div></div>';
+    document.getElementById('nav').innerHTML = ''; document.getElementById('side').innerHTML = ''; stars();
+    document.getElementById('raw-export').onclick = function () {
+      var raw = Store.raw();
+      if (raw == null) return toast('This browser is not letting polaris read its storage right now. Try again in a moment.', 5000);
+      download('polaris-raw-' + new Date().toISOString().slice(0, 10) + '.txt', [raw], 'text/plain');
+    };
+    document.getElementById('raw-retry').onclick = function () {
+      Store.init().then(function () {
+        var s = Store.load();
+        if (Store.unreadable) return toast('Still could not read it. Your data is untouched.', 4000);
+        S = s; start();
+      });
+    };
+  }
+  function start() {
     if (!S) { S = C.emptyState(); var P = window.POLARIS_PRESET || {}, m = (location.hash || '').match(/^#name-([A-Za-z\u00C0-\u024F' -]{1,30})$/); if (P.name) S.profile.name = P.name; else if (m) { S.profile.name = decodeURIComponent(m[1]); location.hash = 'setup'; } if (S.profile.name) Store.save(S); }
     if (!Store.ok) toast('This browser blocks storage. Your work will not be kept. Export often.', 6000);
-    Store.persist();
+    else if (Store.noIdb) toast('This browser is not letting polaris use its main storage. See the note on Home.', 8000);
+    Store.persist(); if (lookList()) applyLook(lookNow());
     document.body.addEventListener('click', onClick);
     document.body.addEventListener('change', onChange);
     if (!S.settings.setupDone && !S.topics.length && (!location.hash || location.hash === '#home')) location.hash = 'setup';
@@ -1576,8 +2388,22 @@ if (typeof module !== 'undefined') module.exports = PolarisCore;
     var lastBusy = Date.now(); ['click', 'keydown', 'touchstart'].forEach(function (e) { document.addEventListener(e, function () { lastBusy = Date.now(); }, { passive: true }); });
     var lastPoll = 0; setInterval(function () { if (document.hidden || !canAuto()) return; var idle = Date.now() - lastBusy > 300000; if (idle && Date.now() - lastPoll < 120000) return; lastPoll = Date.now(); sync(true); }, 30000);
     window.addEventListener('online', function () { if (canAuto()) sync(true); });
-  });
-  window.__polaris = { state: function () { return S; }, version: VERSION };
+    // the repo feed: on open, then every 30 minutes while the app is open (pull only)
+    if (feedToken()) setTimeout(function () { feedPull(false); }, 1500);
+    setInterval(function () { if (feedToken()) feedPull(false); }, FEED_EVERY);
+    // drops: try on open, when back online, when the app comes forward, and on a quiet timer; the chip's age refreshes each minute
+    setTimeout(function () { dropKick(false); }, 2000);
+    window.addEventListener('online', function () { dropKick(false); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) dropKick(false); });
+    setInterval(function () { if (!document.hidden) dropKick(false); }, 60000);
+    setInterval(function () { if (!document.hidden) paintAlerts(); }, 60000);
+  }
+  // size of what device sync would carry, against the cap the server holds (4 MiB)
+  function payloadSize() { var v = syncView(S); return pack(v).then(function (b) { return { full: JSON.stringify(S).length, view: JSON.stringify(v).length, packed: b.length, cap: 4 * 1024 * 1024 }; }); }
+  window.__polaris = { state: function () { return S; }, version: VERSION, payload: payloadSize, syncView: function () { return syncView(S); },
+    t: { seal: function (code, rev, obj) { return readCode(code).then(derive).then(function (v) { return seal(v, rev, obj).then(function (box) { return { box: box, id: v.id, token: v.token }; }); }); },
+         rawHead: function (code, rev, box) { return readCode(code).then(derive).then(function (v) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64u(box.iv), additionalData: enc.encode('pv1:' + v.id + ':' + rev) }, v.key, unb64u(box.ct)); }).then(function (pt) { var b = new Uint8Array(pt); return b[0] === 80 && b[1] === 90 ? 'PZ' : String.fromCharCode(b[0], b[1]); }); },
+         unseal: function (code, rev, box) { return readCode(code).then(derive).then(function (v) { return unseal(v, rev, box); }); } }, flush: function () { return Store.flush(); }, backend: function () { return Store.backend; } };
 })();
 </script>
 </body>

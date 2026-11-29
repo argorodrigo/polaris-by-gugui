@@ -48,7 +48,7 @@ say "Copying into $DEPLOY"
 [[ -d "$DEPLOY" ]] || { echo "FAIL: deploy repo missing"; exit 1; }
 # site root = www, but keep the edition subfolders
 mkdir -p "$DEPLOY/site"
-find "$DEPLOY/site" -mindepth 1 -maxdepth 1 ! -name mercury ! -name jupiter ! -name gemini -exec rm -rf {} +
+find "$DEPLOY/site" -mindepth 1 -maxdepth 1 ! -name mercury ! -name jupiter ! -name gemini ! -name canary ! -name lab -exec rm -rf {} +
 cp -a www/. "$DEPLOY/site/"
 for e in mercury jupiter gemini; do
   rm -rf "$DEPLOY/site/$e"; mkdir -p "$DEPLOY/site/$e"
