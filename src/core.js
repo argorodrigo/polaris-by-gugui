@@ -221,6 +221,29 @@ var PolarisCore = (function () {
   }
   function summarize(o) { return (o.text || o.proposal || o.title || o.name || JSON.stringify(o)).slice(0, 300); }
 
+  // ---------- recap: what changed since a point in time (local, read-only) ----------
+  // since: ISO time. dev: this device's id. Items made on another device carry a `dev` marker; items without one are never called "other".
+  function recap(s, since, dev) {
+    since = since || '';
+    var out = { since: since, topics: [], lines: 0, inbox: { n: 0, items: [] }, waitAdded: 0, waitCleared: 0, log: 0, other: 0 };
+    function fresh(x) { return !x.archived && (x.created || '') > since; }
+    function other(x) { if (x.dev && dev && x.dev !== dev) out.other++; }
+    (s.topics || []).forEach(function (t) {
+      if (t.archived) return;
+      var items = [];
+      SUB.forEach(function (c) { (t[c] || []).forEach(function (x) { if (fresh(x)) { items.push(x.text || x.title || ''); other(x); } }); });
+      if (items.length) { out.topics.push({ id: t.id, name: t.name, n: items.length, items: items.slice(0, 3) }); out.lines += items.length; }
+    });
+    (s.inbox || []).forEach(function (i) { if (i.status === 'proposed' && (i.created || '') > since) { out.inbox.n++; if (out.inbox.items.length < 3) out.inbox.items.push(i.proposal || ''); other(i); } });
+    (s.waiting || []).forEach(function (w) {
+      if (fresh(w)) { out.waitAdded++; other(w); }
+      if (w.done && !w.archived && (w.updated || '') > since) out.waitCleared++;
+    });
+    (s.log || []).forEach(function (l) { if (fresh(l)) { out.log++; other(l); } });
+    out.total = out.lines + out.inbox.n + out.waitAdded + out.waitCleared + out.log;
+    return out;
+  }
+
   // ---------- markdown ----------
   function md(s) { return String(s || '').replace(/\|/g, '\\|').replace(/\n/g, ' '); }
   function link(base) { return /^https?:\/\//.test(base || '') ? '[' + base.replace(/^https?:\/\//, '').slice(0, 60) + '](' + base + ')' : md(base); }
@@ -279,6 +302,6 @@ var PolarisCore = (function () {
 
   return { SCHEMA: SCHEMA, KINDS: KINDS, uid: uid, now: now, today: today, slug: slug, normDate: normDate, dateKey: dateKey,
     parseHandoff: parseHandoff, emptyState: emptyState, emptyTopic: emptyTopic, defaultRules: defaultRules, migrate: migrate, validate: validate,
-    merge: merge, fingerprint: fingerprint, topicMarkdown: topicMarkdown, bundle: bundle, zip: zip, crc32: crc32, b64: b64, unb64: unb64 };
+    merge: merge, recap: recap, fingerprint: fingerprint, topicMarkdown: topicMarkdown, bundle: bundle, zip: zip, crc32: crc32, b64: b64, unb64: unb64 };
 })();
 if (typeof module !== 'undefined') module.exports = PolarisCore;
